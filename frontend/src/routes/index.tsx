@@ -1,36 +1,18 @@
 import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
-  BellRing,
   CalendarClock,
-  CircleCheck,
-  ClipboardCheck,
-  CreditCard,
   FileSpreadsheet,
   Lock,
   Mail,
   MessageSquareText,
-  PackageCheck,
   PhoneMissed,
-  Scale,
-  Search,
   Ship,
 } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { HarborIllustration, SiteFooter, SiteHeader } from "@/components/reoship-site";
-
-const steps = [
-  { number: "01", title: "Request", copy: "tell us what you need", Icon: FileSpreadsheet },
-  { number: "02", title: "Verify", copy: "we check the details", Icon: BellRing },
-  { number: "03", title: "Match", copy: "we find suppliers", Icon: Search },
-  { number: "04", title: "Compare", copy: "see quotes side by side", Icon: Scale },
-  { number: "05", title: "Approve", copy: "confirm your order", Icon: CircleCheck },
-  { number: "06", title: "Pay", copy: "clear invoice and terms", Icon: CreditCard },
-  { number: "07", title: "Check", copy: "quality and paperwork", Icon: ClipboardCheck },
-  { number: "08", title: "Ship", copy: "track it to port or vessel", Icon: Ship },
-  { number: "09", title: "Deliver", copy: "confirm and reorder", Icon: PackageCheck },
-];
+import { WorkflowDemo } from "@/components/workflow-demo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -90,8 +72,8 @@ function Index() {
                 <Link to="/waitlist" className="button-primary">
                   Start here <ArrowRight size={18} aria-hidden="true" />
                 </Link>
-                <Link to="/" hash="how-it-works" className="button-secondary">
-                  See how it works
+                <Link to="/waitlist" className="hero-text-link">
+                  Join the waitlist
                 </Link>
               </div>
               <p className="hero-note">
@@ -233,20 +215,7 @@ function Index() {
                 A straightforward path from what you need to a confirmed delivery.
               </p>
             </div>
-            <div className="steps-grid">
-              {steps.map(({ number, title, copy, Icon }) => (
-                <article className="step-card" key={number}>
-                  <div className="step-topline">
-                    <span className="step-icon">
-                      <Icon size={20} aria-hidden="true" />
-                    </span>
-                    <span className="step-number">{number}</span>
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </article>
-              ))}
-            </div>
+            <WorkflowDemo />
           </div>
         </section>
 
@@ -261,6 +230,10 @@ function Index() {
               <h2 className="section-heading" id="access-heading">
                 Get early access
               </h2>
+              <p className="access-subcopy">
+                Join buyers and suppliers streamlining marine procurement from first request to
+                delivery.
+              </p>
               <form className="access-form" noValidate onSubmit={handleEarlyAccess}>
                 <div className="access-field">
                   <label className="sr-only" htmlFor="early-access-email">

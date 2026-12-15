@@ -394,8 +394,31 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-top: 2rem;
+}
+
+.hero-text-link {
+  color: var(--navy);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid color-mix(in oklab, var(--aqua) 55%, transparent);
+  padding-bottom: 0.2rem;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.hero-text-link:hover {
+  color: var(--ocean);
+  border-color: var(--ocean);
+}
+
+.hero-text-link:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--aqua) 70%, transparent);
+  outline-offset: 4px;
+  border-radius: 0.2rem;
 }
 
 .hero-note {
@@ -847,36 +870,533 @@ textarea {
   line-height: 1.5;
 }
 
-.access-panel {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--aqua) 28%, transparent);
-  border-radius: 2rem;
+.wd-shell {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.wd-rail {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.wd-step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+  border: 1px solid color-mix(in oklab, var(--navy) 10%, transparent);
+  border-radius: 1rem;
+  background: var(--background);
+  padding: 0.8rem 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.wd-step-btn:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--aqua) 70%, transparent);
+}
+
+.wd-step-btn.is-active {
+  border-color: var(--ocean);
+  background: color-mix(in oklab, var(--ocean) 7%, var(--background));
+  box-shadow: 0 12px 24px -18px color-mix(in oklab, var(--ocean) 55%, transparent);
+}
+
+.wd-step-btn.is-done {
+  border-color: color-mix(in oklab, var(--aqua) 50%, transparent);
   background: var(--foam);
-  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.wd-step-btn-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.wd-step-btn-icon {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: var(--foam);
+  color: var(--ocean);
+}
+
+.wd-step-btn.is-active .wd-step-btn-icon,
+.wd-step-btn.is-done .wd-step-btn-icon {
+  background: var(--ocean);
+  color: oklch(1 0 0);
+}
+
+.wd-step-btn-num {
+  color: var(--aqua);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.wd-step-btn strong {
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.wd-step-btn-copy {
+  display: none;
+}
+
+.wd-stage {
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--navy) 10%, transparent);
+  border-radius: 1.5rem;
+  background: var(--background);
+  box-shadow: 0 24px 50px -36px color-mix(in oklab, var(--navy) 32%, transparent);
+}
+
+.wd-stage-progress {
+  height: 4px;
+  background: var(--foam);
+}
+
+.wd-stage-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ocean), var(--aqua));
+  transition: width 320ms ease;
+}
+
+@keyframes wdFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wd-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  animation: wdFadeUp 260ms ease;
+}
+
+.wd-stage-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  background: var(--foam);
+  padding: 0.3rem 0.7rem;
+  color: var(--ocean);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wd-stage-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0 0.75rem;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.wd-stage-icon {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: color-mix(in oklab, var(--ocean) 10%, var(--foam));
+  color: var(--ocean);
+}
+
+.wd-stage-summary {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.wd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.wd-ctrl-btn {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid color-mix(in oklab, var(--navy) 14%, transparent);
+  border-radius: 0.65rem;
+  background: var(--background);
+  padding: 0.45rem 0.85rem;
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.wd-ctrl-btn:hover {
+  border-color: var(--ocean);
+  background: var(--foam);
+}
+
+.wd-ctrl-play {
+  border-color: var(--ocean);
+  background: var(--ocean);
+  color: oklch(1 0 0);
+}
+
+.wd-ctrl-play:hover {
+  background: var(--ocean-hover);
+  border-color: var(--ocean-hover);
+}
+
+.wd-preview {
+  border: 1px solid color-mix(in oklab, var(--aqua) 28%, transparent);
+  border-radius: 1.15rem;
+  background: var(--foam);
+  overflow: hidden;
+}
+
+.wd-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  background: var(--background);
+  padding: 0.85rem 1.1rem;
+}
+
+.wd-preview-badge {
+  color: var(--navy);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.wd-preview-status {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--aqua) 18%, var(--foam));
+  padding: 0.2rem 0.65rem;
+  color: var(--ocean);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.wd-preview-body {
+  padding: 1.15rem;
+  min-height: 12.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.wd-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
+.wd-label {
+  color: var(--muted-foreground);
+}
+
+.wd-item-list,
+.wd-check-list,
+.wd-supplier-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.wd-item,
+.wd-supplier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  border-radius: 0.7rem;
+  background: var(--background);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.84rem;
+}
+
+.wd-supplier strong,
+.wd-check-item strong {
+  display: block;
+  color: var(--navy);
+  font-size: 0.84rem;
+}
+
+.wd-supplier span:not(.wd-chip),
+.wd-check-item div span {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.wd-qty,
+.wd-chip {
+  border-radius: 0.45rem;
+  background: var(--foam);
+  padding: 0.18rem 0.5rem;
+  color: var(--ocean);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wd-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  border-radius: 0.7rem;
+  background: var(--background);
+  padding: 0.65rem 0.85rem;
+}
+
+.wd-check-icon {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--aqua) 22%, var(--foam));
+  color: var(--ocean);
+}
+
+.wd-compare-table {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.wd-compare-head,
+.wd-compare-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.8fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.wd-compare-head {
+  color: var(--muted-foreground);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wd-compare-row {
+  border: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  border-radius: 0.7rem;
+  background: var(--background);
+  color: var(--navy);
+}
+
+.wd-compare-row.is-best {
+  border-color: var(--ocean);
+  background: color-mix(in oklab, var(--ocean) 6%, var(--background));
+}
+
+.wd-compare-row em {
+  margin-left: 0.35rem;
+  border-radius: 0.35rem;
+  background: var(--ocean);
+  padding: 0.1rem 0.4rem;
+  color: oklch(1 0 0);
+  font-size: 0.65rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.wd-approval-card {
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  border-radius: 0.85rem;
+  background: var(--background);
+  padding: 1rem;
+}
+
+.wd-approved-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  border-radius: 0.6rem;
+  background: color-mix(in oklab, var(--aqua) 18%, var(--foam));
+  padding: 0.55rem 0.75rem;
+  color: var(--ocean);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.wd-pay-bar {
+  height: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--navy) 10%, transparent);
+}
+
+.wd-pay-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ocean), var(--aqua));
+}
+
+.wd-preview-note {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.wd-track-route {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.25rem 0;
+}
+
+.wd-track-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.wd-track-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  margin-top: 0.32rem;
+  border-radius: 50%;
+  background: var(--ocean);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--aqua) 25%, transparent);
+}
+
+.wd-track-node strong {
+  display: block;
+  color: var(--navy);
+  font-size: 0.86rem;
+}
+
+.wd-track-node span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.77rem;
+}
+
+.wd-track-node.is-active span {
+  color: var(--ocean);
+  font-weight: 600;
+}
+
+.wd-delivered-box {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  border-radius: 0.9rem;
+  background: var(--background);
+  padding: 1.25rem;
   text-align: center;
 }
 
-.access-panel::before,
-.access-panel::after {
-  position: absolute;
-  width: 20rem;
-  height: 10rem;
-  border: 1px solid color-mix(in oklab, var(--aqua) 20%, transparent);
+.wd-delivered-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
   border-radius: 50%;
-  content: "";
-  pointer-events: none;
+  background: color-mix(in oklab, var(--aqua) 20%, var(--foam));
+  color: var(--ocean);
 }
 
-.access-panel::before {
-  top: -7rem;
-  left: -5rem;
-  transform: rotate(-18deg);
+.wd-delivered-box strong {
+  color: var(--navy);
+  font-size: 0.96rem;
 }
-.access-panel::after {
-  right: -6rem;
-  bottom: -7rem;
-  transform: rotate(14deg);
+
+.wd-delivered-box p {
+  max-width: 24rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.wd-reorder-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+  border-radius: 999px;
+  background: var(--ocean);
+  padding: 0.35rem 0.8rem;
+  color: oklch(1 0 0);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.access-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--aqua) 30%, transparent);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--aqua) 14%, transparent), transparent 62%),
+    var(--background);
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+  box-shadow: 0 24px 56px -42px color-mix(in oklab, var(--navy) 28%, transparent);
 }
 
 .access-panel .eyebrow {
@@ -885,18 +1405,26 @@ textarea {
 
 .access-panel .section-heading {
   max-width: none;
-  margin-top: 0.9rem;
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin: 0.75rem auto 0.65rem;
+  font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+}
+
+.access-subcopy {
+  max-width: 30rem;
+  margin: 0 auto;
+  color: var(--muted-foreground);
+  font-size: 0.98rem;
+  line-height: 1.6;
 }
 
 .access-form {
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(100%, 34rem);
+  width: min(100%, 33rem);
   align-items: start;
   gap: 0.65rem;
-  margin: 1.75rem auto 0;
+  margin: 1.65rem auto 0;
 }
 
 .access-field {
@@ -955,14 +1483,14 @@ textarea {
 .site-footer {
   background: var(--navy);
   color: var(--foam);
-  padding-block: 3rem;
+  padding-block: 3.5rem 2rem;
 }
 
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
 }
 
 .brand-logo-inverse {
@@ -974,26 +1502,71 @@ textarea {
 }
 
 .footer-copy {
-  margin: 0.5rem 0 0;
-  color: color-mix(in oklab, var(--foam) 68%, transparent);
-  font-size: 0.82rem;
+  margin: 0.65rem 0 0;
+  color: oklch(0.95 0.008 225);
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
-.footer-links {
+.footer-note {
+  max-width: 24rem;
+  margin: 0.45rem 0 0;
+  color: color-mix(in oklab, var(--foam) 64%, transparent);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.footer-heading {
+  margin: 0 0 0.25rem;
+  color: color-mix(in oklab, var(--aqua) 88%, var(--foam));
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-column a {
+  color: color-mix(in oklab, var(--foam) 86%, transparent);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-column a:hover {
+  color: var(--aqua);
+}
+
+.footer-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: clamp(1rem, 3vw, 2rem);
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.75rem;
+  border-top: 1px solid oklch(1 0 0 / 12%);
+  padding-top: 1.35rem;
 }
 
-.footer-links a {
-  color: var(--foam);
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-
-.footer-links a:hover {
-  color: var(--aqua);
+.footer-bottom p {
+  margin: 0;
+  color: color-mix(in oklab, var(--foam) 58%, transparent);
+  font-size: 0.8rem;
 }
 
 .waitlist-page {
@@ -1276,9 +1849,21 @@ textarea {
     border-radius: 50%;
   }
 
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
+  .wd-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wd-stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 
   .waitlist-page {
@@ -1292,13 +1877,34 @@ textarea {
     font-size: clamp(2.4rem, 11vw, 3.6rem);
   }
 
+  .wd-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .wd-step-btn {
+    padding: 0.65rem 0.55rem;
+  }
+
+  .wd-step-btn-num {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .hero-actions {
-    align-items: stretch;
+    align-items: flex-start;
     flex-direction: column;
   }
 
-  .hero-actions .button-primary,
-  .hero-actions .button-secondary {
+  .hero-actions .button-primary {
     width: 100%;
   }
 

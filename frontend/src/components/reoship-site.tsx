@@ -43,11 +43,6 @@ export function SiteHeader() {
       <div className="site-container header-inner">
         <ReoshipLogo />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <div className="desktop-nav-links">
-            <Link to="/" hash="how-it-works" className="nav-link">
-              How it works
-            </Link>
-          </div>
           <Link to="/waitlist" className="button-primary">
             Join the waitlist <ArrowRight size={17} aria-hidden="true" />
           </Link>
@@ -69,9 +64,6 @@ export function SiteHeader() {
         data-open={menuOpen}
         aria-label="Mobile navigation"
       >
-        <Link to="/" hash="how-it-works" className="nav-link" onClick={closeMenu}>
-          How it works
-        </Link>
         <Link to="/waitlist" className="button-primary" onClick={closeMenu}>
           Join the waitlist <ArrowRight size={17} aria-hidden="true" />
         </Link>
@@ -83,20 +75,41 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="site-footer" id="contact">
-      <div className="site-container footer-inner">
-        <div>
-          <ReoshipLogo inverse />
-          <p className="footer-copy">Marine supply, from request to delivery.</p>
+      <div className="site-container">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <ReoshipLogo inverse />
+            <p className="footer-copy">Marine supply, from request to delivery.</p>
+            <p className="footer-note">
+              One platform for cargo, marine supplies, fish and other shipments.
+            </p>
+          </div>
+          <nav className="footer-column" aria-label="Platform links">
+            <h3 className="footer-heading">Platform</h3>
+            <Link to="/" hash="how-it-works">
+              How Reoship works
+            </Link>
+            <Link to="/" hash="early-access">
+              Early access
+            </Link>
+            <Link to="/waitlist">Join the waitlist</Link>
+          </nav>
+          <nav className="footer-column" aria-label="Connect links">
+            <h3 className="footer-heading">Get in touch</h3>
+            <a href="mailto:hello@reoship.com">hello@reoship.com</a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href="mailto:hello@reoship.com" className="footer-cta-link">
+              <span>Connect</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          </nav>
         </div>
-        <nav className="footer-links" aria-label="Contact and social links">
-          <a href="mailto:hello@reoship.com">hello@reoship.com</a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a href="mailto:hello@reoship.com">
-            Connect <ArrowRight size={14} aria-hidden="true" />
-          </a>
-        </nav>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Reoship. All rights reserved.</p>
+          <p>From first request to confirmed vessel delivery.</p>
+        </div>
       </div>
     </footer>
   );
