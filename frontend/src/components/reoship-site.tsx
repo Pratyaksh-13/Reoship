@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Anchor, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 export function ReoshipLogo({ inverse = false }: { inverse?: boolean }) {
@@ -47,9 +47,6 @@ export function SiteHeader() {
             <Link to="/" hash="how-it-works" className="nav-link">
               How it works
             </Link>
-            <Link to="/" hash="contact" className="nav-link">
-              Contact
-            </Link>
           </div>
           <Link to="/waitlist" className="button-primary">
             Join the waitlist <ArrowRight size={17} aria-hidden="true" />
@@ -74,9 +71,6 @@ export function SiteHeader() {
       >
         <Link to="/" hash="how-it-works" className="nav-link" onClick={closeMenu}>
           How it works
-        </Link>
-        <Link to="/" hash="contact" className="nav-link" onClick={closeMenu}>
-          Contact
         </Link>
         <Link to="/waitlist" className="button-primary" onClick={closeMenu}>
           Join the waitlist <ArrowRight size={17} aria-hidden="true" />

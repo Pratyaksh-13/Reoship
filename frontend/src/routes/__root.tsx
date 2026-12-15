@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Reoship — Marine supply, from request to delivery" },
+      { title: "Reoship | Marine supply, from request to delivery" },
       {
         name: "description",
         content: "One platform for cargo, marine supplies, fish and other shipments.",
       },
       { name: "author", content: "Reoship" },
-      { property: "og:title", content: "Reoship — Marine supply, from request to delivery" },
+      { property: "og:title", content: "Reoship | Marine supply, from request to delivery" },
       {
         property: "og:description",
         content: "One platform for cargo, marine supplies, fish and other shipments.",

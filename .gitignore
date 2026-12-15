@@ -27,3 +27,6 @@ venv/
 logs/
 *.log
 
+# Local codebase summary (not pushed to GitHub)
+CODEBASE_SUMMARY.txt
+

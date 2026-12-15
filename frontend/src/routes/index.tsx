@@ -2,13 +2,16 @@ import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
   BellRing,
+  CalendarClock,
   CircleCheck,
   ClipboardCheck,
   CreditCard,
   FileSpreadsheet,
+  Lock,
   Mail,
   MessageSquareText,
   PackageCheck,
+  PhoneMissed,
   Scale,
   Search,
   Ship,
@@ -32,12 +35,12 @@ const steps = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Reoship — Marine supply, from request to delivery" },
+      { title: "Reoship | Marine supply, from request to delivery" },
       {
         name: "description",
         content: "One platform for cargo, marine supplies, fish and other shipments.",
       },
-      { property: "og:title", content: "Reoship — Marine supply, from request to delivery" },
+      { property: "og:title", content: "Reoship | Marine supply, from request to delivery" },
       {
         property: "og:description",
         content: "One platform for cargo, marine supplies, fish and other shipments.",
@@ -77,8 +80,8 @@ function Index() {
               <span className="eyebrow">A clearer way to move marine supply</span>
               <h1 className="hero-title" aria-label="Marine supply, from request to delivery.">
                 <span aria-hidden="true">Marine supply,</span>
-                <span aria-hidden="true">from request to</span>
-                <span aria-hidden="true">delivery.</span>
+                <span aria-hidden="true">from request</span>
+                <span aria-hidden="true">to delivery.</span>
               </h1>
               <p className="hero-description">
                 One platform for cargo, marine supplies, fish and other shipments.
@@ -102,58 +105,117 @@ function Index() {
           </div>
         </section>
 
-        <section className="section section-foam" aria-labelledby="today-heading">
-          <div className="site-container fragmented-grid">
-            <div
-              className="notification-collage"
-              aria-label="Examples of a fragmented supply workflow"
-            >
-              <div className="notification-card">
-                <span className="notification-icon is-alert">
-                  <BellRing size={19} aria-hidden="true" />
-                </span>
-                <span className="notification-copy">
-                  <strong>Port call update</strong>
-                  <span>Supplier response missed</span>
-                </span>
-              </div>
-              <div className="notification-card">
-                <span className="notification-icon">
-                  <Mail size={19} aria-hidden="true" />
-                </span>
-                <span className="notification-copy">
-                  <strong>RE: RE: Revised quote v4</strong>
-                  <span>12 messages · 3 days</span>
-                </span>
-              </div>
-              <div className="notification-card">
-                <span className="notification-icon">
-                  <MessageSquareText size={19} aria-hidden="true" />
-                </span>
-                <span className="notification-copy">
-                  <strong>Any ETA update?</strong>
-                  <span>Vessel sails at 18:00</span>
-                </span>
-              </div>
-              <div className="notification-card">
-                <span className="notification-icon">
-                  <FileSpreadsheet size={19} aria-hidden="true" />
-                </span>
-                <span className="notification-copy">
-                  <strong>port_suppliers_FINAL_v2.xlsx</strong>
-                  <span>Last edited at 9:41 PM</span>
-                </span>
-              </div>
-            </div>
-            <div className="fragmented-copy">
-              <span className="eyebrow">How things work today</span>
-              <h2 className="section-heading" id="today-heading">
+        <section className="section section-today" aria-labelledby="today-heading">
+          <div className="site-container">
+            <div className="today-header">
+              <span className="eyebrow eyebrow-inverse">How things work today</span>
+              <h2 className="section-heading section-heading-inverse" id="today-heading">
                 Slow quotes, scattered paperwork, little visibility.
               </h2>
-              <p className="section-intro">
-                Too many threads, files and follow-ups between a request and the supplies reaching
+              <p className="section-intro section-intro-inverse">
+                Too many threads, files and follow ups between a request and the supplies reaching
                 the vessel.
               </p>
+            </div>
+
+            <div className="chaos-board" aria-label="Examples of a fragmented supply workflow">
+              <div className="chaos-tabs" aria-hidden="true">
+                <span>port portal</span>
+                <span>supplier portals</span>
+                <span>freight quotes</span>
+              </div>
+
+              <div className="chaos-card chaos-email-1">
+                <div className="chaos-card-head">
+                  <Mail size={14} aria-hidden="true" />
+                  <strong>Quote request still pending</strong>
+                </div>
+                <p>Can only do a bigger MOQ. Regards, S.</p>
+                <span className="chaos-meta">supplier · tue · long thread</span>
+              </div>
+
+              <div className="chaos-card chaos-email-2">
+                <div className="chaos-card-head">
+                  <Mail size={14} aria-hidden="true" />
+                  <strong>Revised pricelist valid till Friday</strong>
+                </div>
+                <p>New rates attached. The old quote is void.</p>
+                <span className="chaos-meta">supplier · attachment · unread</span>
+              </div>
+
+              <div className="chaos-card chaos-sheet">
+                <span className="chaos-sheet-badge" aria-hidden="true">
+                  <FileSpreadsheet size={15} />
+                </span>
+                <div>
+                  <strong>port_suppliers_v2.xlsx</strong>
+                  <span className="chaos-meta">edited again last night</span>
+                </div>
+              </div>
+
+              <div className="chaos-card chaos-portal">
+                <div>
+                  <div className="chaos-card-head">
+                    <Lock size={13} aria-hidden="true" />
+                    <strong>Supplier portal password expired</strong>
+                  </div>
+                  <span className="chaos-meta">reset (again)</span>
+                </div>
+                <span className="chaos-action-pill">log in</span>
+              </div>
+
+              <div className="chaos-card chaos-missed">
+                <div className="chaos-card-head">
+                  <PhoneMissed size={14} aria-hidden="true" />
+                  <strong>Missed call · port agent</strong>
+                </div>
+                <span className="chaos-meta">second attempt</span>
+              </div>
+
+              <div className="chaos-card chaos-calendar">
+                <span className="chaos-cal-badge" aria-hidden="true">
+                  <CalendarClock size={15} />
+                </span>
+                <div>
+                  <strong>Forwarder call moved again</strong>
+                  <span className="chaos-meta">third reschedule this week</span>
+                </div>
+              </div>
+
+              <div className="chaos-card chaos-chat">
+                <span className="chaos-meta">#vessel-ops · this morning</span>
+                <p>Any update on the parts? Vessel sails at 18:00</p>
+                <span className="chaos-new-pill">new</span>
+              </div>
+
+              <div className="chaos-card chaos-dm">
+                <span className="chaos-meta">
+                  <MessageSquareText size={12} aria-hidden="true" /> ops · direct message
+                </span>
+                <p>Hey, can you resend the PO? Lost the latest.</p>
+              </div>
+
+              <div className="chaos-card chaos-finance">
+                <div className="chaos-card-head">
+                  <Mail size={14} aria-hidden="true" />
+                  <strong>Payment terms approval needed</strong>
+                </div>
+                <p>Finance needs the PO trail before Thursday.</p>
+                <span className="chaos-meta">finance · mon</span>
+              </div>
+
+              <div className="chaos-sticky">call the port agent back before 5</div>
+
+              <span className="chaos-pill chaos-pill-1">15+ suppliers messaged</span>
+              <span className="chaos-pill chaos-pill-2">4 days of waiting</span>
+              <span className="chaos-pill chaos-pill-3">10 replies</span>
+              <span className="chaos-pill chaos-pill-4">7 reject on MOQ</span>
+              <span className="chaos-pill chaos-pill-5">3 backup orders, hoping one ships</span>
+              <span className="chaos-pill chaos-pill-6">6 hands per box</span>
+              <span className="chaos-brand-tag">
+                <span className="chaos-brand-dot" aria-hidden="true" />
+                reoship
+              </span>
             </div>
           </div>
         </section>
