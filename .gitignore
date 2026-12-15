@@ -1,0 +1,29 @@
+# OS & editor files
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Deployment & build artifacts
+.vercel
+node_modules/
+dist/
+dist-ssr/
+.output/
+.nitro/
+.tanstack/
+.wrangler/
+
+# Future backend artifacts (Python/Node/etc.)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+logs/
+*.log
+
