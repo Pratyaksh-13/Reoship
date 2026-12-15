@@ -165,6 +165,17 @@
 
   body {
     background-color: var(--color-background);
+    background-image:
+      radial-gradient(color-mix(in oklab, var(--ocean) 11%, transparent) 1px, transparent 1px),
+      radial-gradient(ellipse 85% 48% at 50% 0%, color-mix(in oklab, var(--aqua) 9%, transparent), transparent 72%),
+      linear-gradient(
+        180deg,
+        oklch(1 0 0) 0%,
+        color-mix(in oklab, var(--foam) 52%, oklch(1 0 0)) 52%,
+        color-mix(in oklab, var(--aqua) 8%, var(--foam)) 100%
+      );
+    background-size: 22px 22px, 100% 100%, 100% 100%;
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-body);
   }
@@ -445,7 +456,7 @@ textarea {
 }
 
 .section-foam {
-  background: var(--foam);
+  background: color-mix(in oklab, var(--foam) 65%, transparent);
 }
 
 .section-heading {
@@ -868,6 +879,26 @@ textarea {
   color: var(--muted-foreground);
   font-size: 0.9rem;
   line-height: 1.5;
+}
+
+.water-ripple-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: auto;
+}
+
+.wd-scroll-track {
+  position: relative;
+  height: 360vh;
+}
+
+.wd-sticky-frame {
+  position: sticky;
+  top: 5.5rem;
 }
 
 .wd-shell {
@@ -1386,6 +1417,91 @@ textarea {
   font-weight: 700;
 }
 
+.wd-journey {
+  margin-top: 0.35rem;
+  border: 1px solid color-mix(in oklab, var(--aqua) 22%, transparent);
+  border-radius: 1.15rem;
+  background: linear-gradient(180deg, var(--background) 0%, var(--foam) 100%);
+  padding: 0.85rem 1.35rem 0.75rem;
+}
+
+.wd-journey-track {
+  position: relative;
+  height: 3.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.wd-journey-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wd-journey-nodes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.wd-journey-node {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid color-mix(in oklab, var(--navy) 22%, transparent);
+  border-radius: 50%;
+  background: var(--background);
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    transform 240ms ease;
+}
+
+.wd-journey-node.is-reached {
+  border-color: var(--ocean);
+  background: var(--aqua);
+}
+
+.wd-journey-node.is-current {
+  transform: scale(1.25);
+  border-color: var(--ocean);
+  background: var(--ocean);
+}
+
+.wd-journey-vessel {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  border: 2px solid var(--background);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ocean), var(--aqua));
+  color: oklch(1 0 0);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 8px 20px -6px color-mix(in oklab, var(--ocean) 75%, transparent);
+  transition: left 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wd-journey-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.2rem;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.wd-journey-labels span:nth-child(2) {
+  color: var(--ocean);
+  font-weight: 700;
+}
+
 .access-panel {
   position: relative;
   overflow: hidden;
@@ -1571,7 +1687,7 @@ textarea {
 
 .waitlist-page {
   min-height: calc(100vh - 5.1rem);
-  background: var(--foam);
+  background: transparent;
   padding: clamp(3rem, 7vw, 6.25rem) 1.5rem;
 }
 
@@ -1849,6 +1965,14 @@ textarea {
     border-radius: 50%;
   }
 
+  .wd-scroll-track {
+    height: 260vh;
+  }
+
+  .wd-sticky-frame {
+    top: 4.75rem;
+  }
+
   .wd-rail {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1875,6 +1999,14 @@ textarea {
 @media (max-width: 520px) {
   .hero-title {
     font-size: clamp(2.4rem, 11vw, 3.6rem);
+  }
+
+  .wd-scroll-track {
+    height: 260vh;
+  }
+
+  .wd-sticky-frame {
+    top: 4.75rem;
   }
 
   .wd-rail {

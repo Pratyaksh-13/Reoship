@@ -61,7 +61,7 @@ function WaitlistPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       <SiteHeader />
       <main className="waitlist-page">
         <div className="waitlist-card">

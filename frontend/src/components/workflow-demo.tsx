@@ -1,17 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BellRing,
   Check,
-  ChevronLeft,
-  ChevronRight,
   CircleCheck,
   ClipboardCheck,
   CreditCard,
   FileSpreadsheet,
   MapPin,
   PackageCheck,
-  Pause,
-  Play,
   RotateCcw,
   Scale,
   Search,
@@ -342,139 +338,213 @@ function StepVisualPreview({ index }: { index: number }) {
 }
 
 export function WorkflowDemo() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const mountedRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
 
   useEffect(() => {
-    if (!isPlaying) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % workflowSteps.length);
-    }, AUTO_ADVANCE_MS);
-    return () => window.clearInterval(timer);
-  }, [isPlaying]);
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
+    window.dispatchEvent(new CustomEvent("reoship:stage-wave", { detail: { stageIndex: activeIndex } }));
+  }, [activeIndex]);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    function updateFromScroll() {
+      rafId = 0;
+      const track = trackRef.current;
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const scrollable = track.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 0.9999);
+      const nextIndex = Math.floor(progress * workflowSteps.length);
+      setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
+    }
+
+    function onScroll() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateFromScroll);
+      }
+    }
+
+    updateFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const activeStep = workflowSteps[activeIndex] ?? workflowSteps[0];
   const ActiveIcon = activeStep.Icon;
   const progressPercent = ((activeIndex + 1) / workflowSteps.length) * 100;
+  const routePercent = (activeIndex / (workflowSteps.length - 1)) * 100;
 
   function selectStep(index: number) {
     setActiveIndex(index);
-    setIsPlaying(false);
-  }
-
-  function handlePrev() {
-    setActiveIndex((prev) => (prev - 1 + workflowSteps.length) % workflowSteps.length);
-    setIsPlaying(false);
-  }
-
-  function handleNext() {
-    setActiveIndex((prev) => (prev + 1) % workflowSteps.length);
-    setIsPlaying(false);
+    const track = trackRef.current;
+    if (!track) return;
+    const scrollable = track.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return;
+    const trackTop = window.scrollY + track.getBoundingClientRect().top;
+    const targetY = trackTop + ((index + 0.15) / workflowSteps.length) * scrollable;
+    window.scrollTo({ top: targetY, behavior: "smooth" });
   }
 
   return (
-    <div className="wd-shell">
-      <div className="wd-rail" role="tablist" aria-label="Reoship workflow steps">
-        {workflowSteps.map((step, index) => {
-          const Icon = step.Icon;
-          const isActive = index === activeIndex;
-          const isDone = index < activeIndex;
-          return (
-            <button
-              key={step.number}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-controls="wd-stage-panel"
-              id={`wd-tab-${step.number}`}
-              className={`wd-step-btn${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
-              onClick={() => selectStep(index)}
-            >
-              <span className="wd-step-btn-top">
-                <span className="wd-step-btn-icon">
-                  {isDone ? (
-                    <Check size={15} aria-hidden="true" />
-                  ) : (
-                    <Icon size={15} aria-hidden="true" />
-                  )}
+    <div className="wd-scroll-track" ref={trackRef}>
+      <div className="wd-sticky-frame">
+        <div className="wd-shell">
+          <div className="wd-rail" role="tablist" aria-label="Reoship workflow steps">
+            {workflowSteps.map((step, index) => {
+              const Icon = step.Icon;
+              const isActive = index === activeIndex;
+              const isDone = index < activeIndex;
+              return (
+                <button
+                  key={step.number}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="wd-stage-panel"
+                  id={`wd-tab-${step.number}`}
+                  className={`wd-step-btn${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
+                  onClick={() => selectStep(index)}
+                >
+                  <span className="wd-step-btn-top">
+                    <span className="wd-step-btn-icon">
+                      {isDone ? (
+                        <Check size={15} aria-hidden="true" />
+                      ) : (
+                        <Icon size={15} aria-hidden="true" />
+                      )}
+                    </span>
+                    <span className="wd-step-btn-num">{step.number}</span>
+                  </span>
+                  <strong>{step.title}</strong>
+                  <span className="wd-step-btn-copy">{step.copy}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className="wd-stage"
+            id="wd-stage-panel"
+            role="tabpanel"
+            aria-labelledby={`wd-tab-${activeStep.number}`}
+          >
+            <div className="wd-stage-progress" aria-hidden="true">
+              <div className="wd-stage-progress-fill" style={{ width: `${progressPercent}%` }} />
+            </div>
+
+            <div className="wd-stage-grid" key={activeStep.number}>
+              <div className="wd-stage-copy">
+                <span className="wd-stage-eyebrow">
+                  <Sparkles size={13} aria-hidden="true" />
+                  Step {activeStep.number} of 09
                 </span>
-                <span className="wd-step-btn-num">{step.number}</span>
-              </span>
-              <strong>{step.title}</strong>
-              <span className="wd-step-btn-copy">{step.copy}</span>
-            </button>
-          );
-        })}
-      </div>
+                <h3 className="wd-stage-title">
+                  <span className="wd-stage-icon">
+                    <ActiveIcon size={20} aria-hidden="true" />
+                  </span>
+                  {activeStep.title}
+                </h3>
+                <p className="wd-stage-summary">{activeStep.summary}</p>
+              </div>
 
-      <div
-        className="wd-stage"
-        id="wd-stage-panel"
-        role="tabpanel"
-        aria-labelledby={`wd-tab-${activeStep.number}`}
-      >
-        <div className="wd-stage-progress" aria-hidden="true">
-          <div className="wd-stage-progress-fill" style={{ width: `${progressPercent}%` }} />
-        </div>
-
-        <div className="wd-stage-grid" key={activeStep.number}>
-          <div className="wd-stage-copy">
-            <span className="wd-stage-eyebrow">
-              <Sparkles size={13} aria-hidden="true" />
-              Step {activeStep.number} of 09
-            </span>
-            <h3 className="wd-stage-title">
-              <span className="wd-stage-icon">
-                <ActiveIcon size={20} aria-hidden="true" />
-              </span>
-              {activeStep.title}
-            </h3>
-            <p className="wd-stage-summary">{activeStep.summary}</p>
-
-            <div className="wd-controls">
-              <button
-                type="button"
-                className="wd-ctrl-btn"
-                onClick={handlePrev}
-                aria-label="Previous step"
-              >
-                <ChevronLeft size={17} aria-hidden="true" />
-                Prev
-              </button>
-              <button
-                type="button"
-                className="wd-ctrl-btn wd-ctrl-play"
-                onClick={() => setIsPlaying((playing) => !playing)}
-                aria-label={isPlaying ? "Pause walkthrough" : "Play walkthrough"}
-              >
-                {isPlaying ? (
-                  <>
-                    <Pause size={15} aria-hidden="true" /> Pause
-                  </>
-                ) : (
-                  <>
-                    <Play size={15} aria-hidden="true" /> Play tour
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                className="wd-ctrl-btn"
-                onClick={handleNext}
-                aria-label="Next step"
-              >
-                Next
-                <ChevronRight size={17} aria-hidden="true" />
-              </button>
+              <div className="wd-preview">
+                <div className="wd-preview-head">
+                  <span className="wd-preview-badge">{activeStep.badge}</span>
+                  <span className="wd-preview-status">{activeStep.status}</span>
+                </div>
+                <StepVisualPreview index={activeIndex} />
+              </div>
             </div>
           </div>
 
-          <div className="wd-preview">
-            <div className="wd-preview-head">
-              <span className="wd-preview-badge">{activeStep.badge}</span>
-              <span className="wd-preview-status">{activeStep.status}</span>
+          <div className="wd-journey" aria-hidden="true">
+            <div className="wd-journey-track">
+              <svg
+                className="wd-journey-svg"
+                viewBox="0 0 900 64"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                <defs>
+                  <linearGradient id="wd-route-grad" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="var(--ocean)" />
+                    <stop offset="100%" stopColor="var(--aqua)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 18 40 Q 112 22 225 36 T 450 32 T 675 36 T 882 30"
+                  stroke="color-mix(in oklab, var(--aqua) 22%, transparent)"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 18 48 Q 140 56 270 44 T 540 46 T 882 42"
+                  stroke="color-mix(in oklab, var(--ocean) 14%, transparent)"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 24 32 C 160 16, 290 46, 450 32 C 610 18, 740 44, 876 32"
+                  stroke="color-mix(in oklab, var(--navy) 12%, transparent)"
+                  strokeWidth="3"
+                  strokeDasharray="6 6"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 24 32 C 160 16, 290 46, 450 32 C 610 18, 740 44, 876 32"
+                  stroke="url(#wd-route-grad)"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  pathLength={100}
+                  strokeDasharray="100"
+                  strokeDashoffset={100 - routePercent}
+                  style={{ transition: "stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+                />
+              </svg>
+              <div className="wd-journey-nodes">
+                {workflowSteps.map((step, index) => (
+                  <span
+                    key={step.number}
+                    className={`wd-journey-node${index <= activeIndex ? " is-reached" : ""}${index === activeIndex ? " is-current" : ""}`}
+                  />
+                ))}
+              </div>
+              <div className="wd-journey-vessel" style={{ left: `${routePercent}%` }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 15.5L6.2 19h11.6L20 15.5H4Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M7 15.5V11h6.5l2.5 4.5M10 11V7.5h3V11"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
             </div>
-            <StepVisualPreview index={activeIndex} />
+            <div className="wd-journey-labels">
+              <span>01 Request</span>
+              <span>
+                {activeStep.number} · {activeStep.title}
+              </span>
+              <span>09 Deliver</span>
+            </div>
           </div>
         </div>
       </div>
