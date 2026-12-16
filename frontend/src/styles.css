@@ -81,13 +81,13 @@
 
 :root {
   --radius: 0.8rem;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Space Grotesk", "DM Sans", ui-sans-serif, sans-serif;
-  --navy: oklch(0.259935 0.060384 251.321);
-  --ocean: oklch(0.479214 0.133486 250.85);
-  --ocean-hover: oklch(0.406873 0.11172 250.586);
-  --aqua: oklch(0.673248 0.115141 216.825);
-  --foam: oklch(0.965644 0.014393 224.493);
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Funnel Display", "Inter", ui-sans-serif, sans-serif;
+  --navy: #0f172a;
+  --ocean: #005cab;
+  --ocean-hover: #004a8a;
+  --aqua: #0075d7;
+  --foam: #ebf1ff;
   --background: oklch(1 0 0);
   --foreground: var(--navy);
   --card: oklch(1 0 0);

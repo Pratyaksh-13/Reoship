@@ -81,9 +81,9 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div className="footer-brand">
             <ReoshipLogo inverse />
-            <p className="footer-copy">Marine supply, from request to delivery.</p>
+            <p className="footer-copy">Marine logistics, from request to delivery.</p>
             <p className="footer-note">
-              One platform for cargo, marine supplies, fish and other shipments.
+              One operating layer for cargo, marine supplies, chilled fish, and port shipments.
             </p>
           </div>
           <nav className="footer-column" aria-label="Platform links">
@@ -111,7 +111,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Reoship. All rights reserved.</p>
-          <p>From first request to confirmed vessel delivery.</p>
+          <p>From first request to confirmed marine delivery.</p>
         </div>
       </div>
     </footer>
