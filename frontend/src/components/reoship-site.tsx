@@ -92,7 +92,7 @@ export function SiteFooter() {
             <Link to="/" hash="how-it-works">
               How Reoship works
             </Link>
-            <Link to="/" hash="early-access">
+            <Link to="/" hash="waitlist">
               Early access
             </Link>
             <Link to="/waitlist">Join the waitlist</Link>

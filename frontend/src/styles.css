@@ -2092,3 +2092,180 @@ html { scroll-behavior: smooth; }
     @keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
   }
 }
+
+@source "./stitch-home.html";
+@theme {
+--color-success: #16A34A;
+--color-on-success: #272727;
+--color-warning: #D97706;
+--color-on-warning: #2A2A2A;
+--color-light-primary: #1B3B66;
+--color-light-on-primary: #FFFFFF;
+--color-light-primary-container: #C6D8F2;
+--color-light-on-primary-container: #071E3D;
+--color-light-secondary: #0A2E5C;
+--color-light-on-secondary: #FFFFFF;
+--color-light-secondary-container: #0F4588;
+--color-light-on-secondary-container: #FFFFFF;
+--color-light-tertiary: #904900;
+--color-light-on-tertiary: #FFFFFF;
+--color-light-tertiary-container: #FFDCC5;
+--color-light-on-tertiary-container: #301400;
+--color-light-error: #BA1A1A;
+--color-light-on-error: #FFFFFF;
+--color-light-error-container: #FFDAD6;
+--color-light-on-error-container: #93000A;
+--color-light-background: #FFFFFF;
+--color-light-on-background: #0F172A;
+--color-light-surface: #FFFFFF;
+--color-light-surface-dim: #EDF2FA;
+--color-light-surface-bright: #FFFFFF;
+--color-light-surface-container-lowest: #FFFFFF;
+--color-light-surface-container-low: #F3F7FD;
+--color-light-surface-container: #E3ECF9;
+--color-light-surface-container-high: #D3E1F5;
+--color-light-surface-container-highest: #C2D5F0;
+--color-light-on-surface: #0F172A;
+--color-light-surface-variant: #D3E1F5;
+--color-light-on-surface-variant: #334155;
+--color-light-outline: #475569;
+--color-light-outline-variant: #B8CBE6;
+--color-light-inverse-surface: #031130;
+--color-light-inverse-on-surface: #F3F7FD;
+--color-light-inverse-primary: #93C5FD;
+--color-dark-primary: #ACC8F6;
+--color-dark-on-primary: #113157;
+--color-dark-primary-container: #2B486F;
+--color-dark-on-primary-container: #D5E3FF;
+--color-dark-secondary: #A6C8FF;
+--color-dark-on-secondary: #00315F;
+--color-dark-secondary-container: #3192FC;
+--color-dark-on-secondary-container: #001C3B;
+--color-dark-tertiary: #FFB782;
+--color-dark-on-tertiary: #4F2500;
+--color-dark-tertiary-container: #DE7403;
+--color-dark-on-tertiary-container: #2D2928;
+--color-dark-error: #FFB4AB;
+--color-dark-on-error: #690005;
+--color-dark-error-container: #93000A;
+--color-dark-on-error-container: #FFDAD6;
+--color-dark-background: #0B0E14;
+--color-dark-on-background: #E1E2EB;
+--color-dark-surface: #10131A;
+--color-dark-surface-dim: #0B0E14;
+--color-dark-surface-bright: #272A31;
+--color-dark-surface-container-lowest: #0B0E14;
+--color-dark-surface-container-low: #151922;
+--color-dark-surface-container: #191E28;
+--color-dark-surface-container-high: #222834;
+--color-dark-surface-container-highest: #2C3342;
+--color-dark-on-surface: #E1E2EB;
+--color-dark-surface-variant: #2C3342;
+--color-dark-on-surface-variant: #A5ABB9;
+--color-dark-outline: #717784;
+--color-dark-outline-variant: #2A313C;
+--color-dark-inverse-surface: #E1E2EB;
+--color-dark-inverse-on-surface: #191C22;
+--color-dark-inverse-primary: #005FB0;
+--spacing-gutter-xs: 4px;
+--spacing-gutter-sm: 8px;
+--spacing-gutter-md: 16px;
+--spacing-gutter-lg: 24px;
+--spacing-gutter-xl: 32px;
+--spacing-section: 64px;
+--spacing-page-margin: 24px;
+--radius-sm: 6px;
+--radius-md: 12px;
+--radius-lg: 16px;
+--radius-xl: 20px;
+--radius-full: 9999px;
+--font-display: "Funnel Display", sans-serif;
+--font-headline: "Funnel Display", sans-serif;
+--font-body: "Inter", sans-serif;
+--font-label: "Inter", sans-serif;
+--font-mono: "JetBrains Mono", monospace;
+--text-display-lg: 72px;
+--text-display-lg--line-height: 76px;
+--text-display-lg--letter-spacing: -1.8px;
+--text-display-lg--font-weight: 700;
+--text-display-lg-mobile: 32px;
+--text-display-lg-mobile--line-height: 36px;
+--text-display-lg-mobile--letter-spacing: -0.8px;
+--text-display-lg-mobile--font-weight: 700;
+--text-display-md: 52px;
+--text-display-md--line-height: 58px;
+--text-display-md--letter-spacing: -1.2px;
+--text-display-md--font-weight: 700;
+--text-display-md-mobile: 30px;
+--text-display-md-mobile--line-height: 34px;
+--text-display-md-mobile--letter-spacing: -0.6px;
+--text-display-md-mobile--font-weight: 700;
+--text-headline-lg: 36px;
+--text-headline-lg--line-height: 42px;
+--text-headline-lg--letter-spacing: -0.7px;
+--text-headline-lg--font-weight: 600;
+--text-headline-lg-mobile: 26px;
+--text-headline-lg-mobile--line-height: 32px;
+--text-headline-lg-mobile--letter-spacing: -0.4px;
+--text-headline-lg-mobile--font-weight: 600;
+--text-headline-md: 24px;
+--text-headline-md--line-height: 30px;
+--text-headline-md--letter-spacing: -0.3px;
+--text-headline-md--font-weight: 600;
+--text-headline-sm: 18px;
+--text-headline-sm--line-height: 26px;
+--text-headline-sm--letter-spacing: -0.1px;
+--text-headline-sm--font-weight: 600;
+--text-body-lg: 18px;
+--text-body-lg--line-height: 28px;
+--text-body-lg--letter-spacing: 0px;
+--text-body-lg--font-weight: 400;
+--text-body-md: 15px;
+--text-body-md--line-height: 24px;
+--text-body-md--letter-spacing: 0px;
+--text-body-md--font-weight: 400;
+--text-body-sm: 13px;
+--text-body-sm--line-height: 20px;
+--text-body-sm--letter-spacing: 0px;
+--text-body-sm--font-weight: 400;
+--text-label-lg: 14px;
+--text-label-lg--line-height: 20px;
+--text-label-lg--letter-spacing: 0px;
+--text-label-lg--font-weight: 600;
+--text-label-md: 12px;
+--text-label-md--line-height: 16px;
+--text-label-md--letter-spacing: 0.2px;
+--text-label-md--font-weight: 500;
+--text-mono-sm: 12px;
+--text-mono-sm--line-height: 16px;
+--text-mono-sm--letter-spacing: 0.4px;
+--text-mono-sm--font-weight: 500;
+--text-mono-xs: 11px;
+--text-mono-xs--line-height: 14px;
+--text-mono-xs--letter-spacing: 0.6px;
+--text-mono-xs--font-weight: 500;
+}
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .navy-glow {
+      background: radial-gradient(65% 55% at 50% 20%, rgba(49, 146, 252, 0.14) 0%, rgba(3, 17, 48, 0) 100%);
+    }
+  
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; background: #005cab; transform-origin: left; animation: progress linear; animation-timeline: scroll(); }
+    @keyframes progress { from { transform: scaleX(0); } }
+    .stitch-home > section + section { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 20%; }
+  }
+}

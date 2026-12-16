@@ -1,18 +1,8 @@
-import { useState, type FormEvent } from "react";
-import {
-  ArrowRight,
-  CalendarClock,
-  FileSpreadsheet,
-  Lock,
-  Mail,
-  MessageSquareText,
-  PhoneMissed,
-  Ship,
-} from "lucide-react";
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 
-import { HarborIllustration, SiteFooter, SiteHeader } from "@/components/reoship-site";
-import { WorkflowDemo } from "@/components/workflow-demo";
+import { SiteFooter, SiteHeader } from "@/components/reoship-site";
+import markup from "@/stitch-home.html?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,230 +26,25 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const navigate = Route.useNavigate();
-  const [email, setEmail] = useState("");
-  const [emailError, setEmailError] = useState("");
+  const root = useRef<HTMLElement>(null);
 
-  function handleEarlyAccess(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmedEmail = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setEmailError(
-        trimmedEmail ? "Enter a valid email address." : "Please enter your email address.",
-      );
-      return;
-    }
-    setEmailError("");
-    void navigate({ to: "/waitlist", search: { email: trimmedEmail } });
-  }
+  useEffect(() => {
+    const form = root.current?.querySelector("form");
+    if (!form) return;
+    const submit = (event: Event) => {
+      event.preventDefault();
+      const email = form.querySelector<HTMLInputElement>('input[type="email"]')?.value.trim() ?? "";
+      void navigate({ to: "/waitlist", search: { email } });
+    };
+    form.addEventListener("submit", submit);
+    return () => form.removeEventListener("submit", submit);
+  }, [navigate]);
 
   return (
     <div className="min-h-screen text-foreground">
+      <div className="scroll-progress" aria-hidden="true" />
       <SiteHeader />
-      <main>
-        <section className="hero-section">
-          <div className="site-container hero-grid">
-            <div className="hero-copy">
-              <span className="eyebrow">A clearer way to move marine supply</span>
-              <h1 className="hero-title">Marine Logistics Automated</h1>
-              <p className="hero-description">Tell us what you need and pay. Reoship handles sourcing, negotiations, shipping, customs, delivery, and inventory for the maritime industry.</p>
-              <div className="hero-actions">
-                <Link to="/waitlist" className="button-primary">
-                  Start here <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-                <Link to="/waitlist" className="hero-text-link">
-                  Join the waitlist
-                </Link>
-              </div>
-              <p className="hero-note">
-                <Ship size={17} aria-hidden="true" /> From first request to delivery at port or
-                vessel
-              </p>
-            </div>
-            <div className="hero-art-wrap">
-              <HarborIllustration />
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-today" aria-labelledby="today-heading">
-          <div className="site-container">
-            <div className="today-header">
-              <span className="eyebrow eyebrow-inverse">How things work today</span>
-              <h2 className="section-heading section-heading-inverse" id="today-heading">
-                Slow quotes, scattered paperwork, little visibility.
-              </h2>
-              <p className="section-intro section-intro-inverse">
-                Too many threads, files and follow ups between a request and the supplies reaching
-                the vessel.
-              </p>
-            </div>
-
-            <div className="chaos-board" aria-label="Examples of a fragmented supply workflow">
-              <div className="chaos-tabs" aria-hidden="true">
-                <span>port portal</span>
-                <span>supplier portals</span>
-                <span>freight quotes</span>
-              </div>
-
-              <div className="chaos-card chaos-email-1">
-                <div className="chaos-card-head">
-                  <Mail size={14} aria-hidden="true" />
-                  <strong>Quote request still pending</strong>
-                </div>
-                <p>Can only do a bigger MOQ. Regards, S.</p>
-                <span className="chaos-meta">supplier · tue · long thread</span>
-              </div>
-
-              <div className="chaos-card chaos-email-2">
-                <div className="chaos-card-head">
-                  <Mail size={14} aria-hidden="true" />
-                  <strong>Revised pricelist valid till Friday</strong>
-                </div>
-                <p>New rates attached. The old quote is void.</p>
-                <span className="chaos-meta">supplier · attachment · unread</span>
-              </div>
-
-              <div className="chaos-card chaos-sheet">
-                <span className="chaos-sheet-badge" aria-hidden="true">
-                  <FileSpreadsheet size={15} />
-                </span>
-                <div>
-                  <strong>port_suppliers_v2.xlsx</strong>
-                  <span className="chaos-meta">edited again last night</span>
-                </div>
-              </div>
-
-              <div className="chaos-card chaos-portal">
-                <div>
-                  <div className="chaos-card-head">
-                    <Lock size={13} aria-hidden="true" />
-                    <strong>Supplier portal password expired</strong>
-                  </div>
-                  <span className="chaos-meta">reset (again)</span>
-                </div>
-                <span className="chaos-action-pill">log in</span>
-              </div>
-
-              <div className="chaos-card chaos-missed">
-                <div className="chaos-card-head">
-                  <PhoneMissed size={14} aria-hidden="true" />
-                  <strong>Missed call · port agent</strong>
-                </div>
-                <span className="chaos-meta">second attempt</span>
-              </div>
-
-              <div className="chaos-card chaos-calendar">
-                <span className="chaos-cal-badge" aria-hidden="true">
-                  <CalendarClock size={15} />
-                </span>
-                <div>
-                  <strong>Forwarder call moved again</strong>
-                  <span className="chaos-meta">third reschedule this week</span>
-                </div>
-              </div>
-
-              <div className="chaos-card chaos-chat">
-                <span className="chaos-meta">#vessel-ops · this morning</span>
-                <p>Any update on the parts? Vessel sails at 18:00</p>
-                <span className="chaos-new-pill">new</span>
-              </div>
-
-              <div className="chaos-card chaos-dm">
-                <span className="chaos-meta">
-                  <MessageSquareText size={12} aria-hidden="true" /> ops · direct message
-                </span>
-                <p>Hey, can you resend the PO? Lost the latest.</p>
-              </div>
-
-              <div className="chaos-card chaos-finance">
-                <div className="chaos-card-head">
-                  <Mail size={14} aria-hidden="true" />
-                  <strong>Payment terms approval needed</strong>
-                </div>
-                <p>Finance needs the PO trail before Thursday.</p>
-                <span className="chaos-meta">finance · mon</span>
-              </div>
-
-              <div className="chaos-sticky">call the port agent back before 5</div>
-
-              <span className="chaos-pill chaos-pill-1">15+ suppliers messaged</span>
-              <span className="chaos-pill chaos-pill-2">4 days of waiting</span>
-              <span className="chaos-pill chaos-pill-3">10 replies</span>
-              <span className="chaos-pill chaos-pill-4">7 reject on MOQ</span>
-              <span className="chaos-pill chaos-pill-5">3 backup orders, hoping one ships</span>
-              <span className="chaos-pill chaos-pill-6">6 hands per box</span>
-              <span className="chaos-brand-tag">
-                <span className="chaos-brand-dot" aria-hidden="true" />
-                reoship
-              </span>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="how-it-works" aria-labelledby="steps-heading">
-          <div className="site-container">
-            <div className="section-header">
-              <div>
-                <span className="eyebrow">One clear route</span>
-                <h2 className="section-heading" id="steps-heading">
-                  How Reoship works
-                </h2>
-              </div>
-              <p className="section-intro">
-                A straightforward path from what you need to a confirmed delivery.
-              </p>
-            </div>
-            <WorkflowDemo />
-          </div>
-        </section>
-
-        <section
-          className="section section-foam"
-          id="early-access"
-          aria-labelledby="access-heading"
-        >
-          <div className="site-container">
-            <div className="access-panel">
-              <span className="eyebrow">Be part of what’s next</span>
-              <h2 className="section-heading" id="access-heading">
-                Get early access
-              </h2>
-              <p className="access-subcopy">
-                Join buyers and suppliers streamlining marine procurement from first request to
-                delivery.
-              </p>
-              <form className="access-form" noValidate onSubmit={handleEarlyAccess}>
-                <div className="access-field">
-                  <label className="sr-only" htmlFor="early-access-email">
-                    Email address
-                  </label>
-                  <input
-                    className="text-input"
-                    id="early-access-email"
-                    type="email"
-                    value={email}
-                    onChange={(event) => {
-                      setEmail(event.currentTarget.value);
-                      setEmailError("");
-                    }}
-                    placeholder="Your work email"
-                    aria-invalid={Boolean(emailError)}
-                    aria-describedby={emailError ? "early-access-error" : undefined}
-                  />
-                </div>
-                <button className="button-primary" type="submit">
-                  Join the waitlist <ArrowRight size={18} aria-hidden="true" />
-                </button>
-              </form>
-              {emailError ? (
-                <p className="field-error access-error" id="early-access-error" role="alert">
-                  {emailError}
-                </p>
-              ) : null}
-            </div>
-          </div>
-        </section>
-      </main>
+      <main ref={root} className="stitch-home" dangerouslySetInnerHTML={{ __html: markup }} />
       <SiteFooter />
     </div>
   );
