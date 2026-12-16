@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SiteFooter, SiteHeader } from "@/components/reoship-site";
+import { useStitchEnhancements } from "@/lib/stitch-enhancements";
+import { validateWorkEmail } from "@/lib/waitlist-validation";
 import markup from "@/stitch-home.html?raw";
 
 export const Route = createFileRoute("/")({
@@ -28,21 +30,49 @@ function Index() {
   const navigate = Route.useNavigate();
   const root = useRef<HTMLElement>(null);
 
+  useStitchEnhancements(root);
+
   useEffect(() => {
-    const form = root.current?.querySelector("form");
-    if (!form) return;
+    const form = root.current?.querySelector<HTMLFormElement>("#landing-waitlist-form");
+    const input = form?.querySelector<HTMLInputElement>("#landing-waitlist-email");
+    const errorEl = root.current?.querySelector<HTMLElement>("#landing-waitlist-error");
+    if (!form || !input) return;
+
+    const clearError = () => {
+      if (errorEl) {
+        errorEl.textContent = "";
+        errorEl.hidden = true;
+      }
+      input.removeAttribute("aria-invalid");
+    };
+
     const submit = (event: Event) => {
       event.preventDefault();
-      const email = form.querySelector<HTMLInputElement>('input[type="email"]')?.value.trim() ?? "";
+      const email = input.value.trim();
+      const validationError = validateWorkEmail(email);
+      if (validationError) {
+        if (errorEl) {
+          errorEl.textContent = validationError;
+          errorEl.hidden = false;
+        }
+        input.setAttribute("aria-invalid", "true");
+        input.focus();
+        return;
+      }
+      clearError();
       void navigate({ to: "/waitlist", search: { email } });
     };
+
+    input.addEventListener("input", clearError);
     form.addEventListener("submit", submit);
-    return () => form.removeEventListener("submit", submit);
+    return () => {
+      input.removeEventListener("input", clearError);
+      form.removeEventListener("submit", submit);
+    };
   }, [navigate]);
 
   return (
-    <div className="min-h-screen text-foreground">
-      <div className="scroll-progress" aria-hidden="true" />
+    <div className="min-h-screen text-foreground stitch-scope">
       <SiteHeader />
       <main ref={root} className="stitch-home" dangerouslySetInnerHTML={{ __html: markup }} />
       <SiteFooter />

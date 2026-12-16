@@ -29,7 +29,8 @@ const workflowSteps = [
     number: "02",
     title: "Verify",
     copy: "we check the details",
-    summary: "Part numbers, quantities, and delivery windows are checked before going to suppliers.",
+    summary:
+      "Part numbers, quantities, and delivery windows are checked before going to suppliers.",
     Icon: BellRing,
     badge: "Spec Check",
     status: "3/3 verified",
@@ -347,7 +348,9 @@ export function WorkflowDemo() {
       mountedRef.current = true;
       return;
     }
-    window.dispatchEvent(new CustomEvent("reoship:stage-wave", { detail: { stageIndex: activeIndex } }));
+    window.dispatchEvent(
+      new CustomEvent("reoship:stage-wave", { detail: { stageIndex: activeIndex } }),
+    );
   }, [activeIndex]);
 
   useEffect(() => {
@@ -479,7 +482,14 @@ export function WorkflowDemo() {
                 fill="none"
               >
                 <defs>
-                  <linearGradient id="wd-route-grad" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+                  <linearGradient
+                    id="wd-route-grad"
+                    x1="0"
+                    y1="0"
+                    x2="900"
+                    y2="0"
+                    gradientUnits="userSpaceOnUse"
+                  >
                     <stop offset="0%" stopColor="var(--ocean)" />
                     <stop offset="100%" stopColor="var(--aqua)" />
                   </linearGradient>
@@ -524,10 +534,7 @@ export function WorkflowDemo() {
               </div>
               <div className="wd-journey-vessel" style={{ left: `${routePercent}%` }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M4 15.5L6.2 19h11.6L20 15.5H4Z"
-                    fill="currentColor"
-                  />
+                  <path d="M4 15.5L6.2 19h11.6L20 15.5H4Z" fill="currentColor" />
                   <path
                     d="M7 15.5V11h6.5l2.5 4.5M10 11V7.5h3V11"
                     stroke="currentColor"

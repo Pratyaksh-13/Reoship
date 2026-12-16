@@ -3,6 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { SiteFooter, SiteHeader } from "@/components/reoship-site";
+import { useStitchEnhancements } from "@/lib/stitch-enhancements";
+import { validateWorkEmail } from "@/lib/waitlist-validation";
 import markup from "@/stitch-waitlist.html?raw";
 
 export const Route = createFileRoute("/waitlist")({
@@ -26,45 +28,112 @@ export const Route = createFileRoute("/waitlist")({
   component: WaitlistPage,
 });
 
+function saveLocalWaitlistEntry(email: string) {
+  try {
+    const key = "reoship_waitlist_emails";
+    const existing = JSON.parse(window.sessionStorage.getItem(key) || "[]") as string[];
+    if (!existing.includes(email)) {
+      existing.push(email);
+      window.sessionStorage.setItem(key, JSON.stringify(existing));
+    }
+  } catch {
+    // Ignore storage unavailability in private browsing
+  }
+}
+
 function WaitlistPage() {
   const { email } = Route.useSearch();
   const root = useRef<HTMLElement>(null);
 
+  useStitchEnhancements(root);
+
   useEffect(() => {
-    const form = root.current?.querySelector("form");
-    const input = form?.querySelector("input");
-    const button = form?.querySelector("button");
+    const form = root.current?.querySelector<HTMLFormElement>("#waitlist-form");
+    const input = form?.querySelector<HTMLInputElement>("#waitlist-email");
+    const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const buttonLabel = button?.querySelector<HTMLElement>("span");
     const confirm = root.current?.querySelector<HTMLElement>("#waitlist-confirm");
     const error = root.current?.querySelector<HTMLElement>("#waitlist-error");
     if (!form || !input || !button || !confirm || !error) return;
+
     if (email) input.value = email;
+    confirm.hidden = true;
+    form.hidden = false;
+
+    const clearError = () => {
+      error.textContent = "";
+      error.hidden = true;
+      input.removeAttribute("aria-invalid");
+    };
+
+    const showSuccess = (submittedEmail: string) => {
+      saveLocalWaitlistEntry(submittedEmail);
+      confirm.hidden = false;
+      form.hidden = true;
+      error.hidden = true;
+    };
 
     const submit = async (event: Event) => {
       event.preventDefault();
-      error.textContent = "";
+      const address = input.value.trim();
+      const validationError = validateWorkEmail(address);
+      if (validationError) {
+        error.textContent = validationError;
+        error.hidden = false;
+        input.setAttribute("aria-invalid", "true");
+        input.focus();
+        return;
+      }
+
+      clearError();
       button.disabled = true;
+      if (buttonLabel) buttonLabel.textContent = "Joining…";
+
+      const apiBase = (import.meta.env["VITE_API_URL"] ?? "").trim().replace(/\/$/, "");
       try {
-        const response = await fetch(`${import.meta.env["VITE_API_URL"] ?? ""}/api/waitlist`, {
+        const response = await fetch(`${apiBase}/api/waitlist`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: input.value.trim() }),
+          body: JSON.stringify({ email: address }),
         });
-        if (!response.ok) throw new Error(String(response.status));
-        confirm.hidden = false;
-        form.hidden = true;
+
+        const contentType = response.headers.get("content-type") ?? "";
+        const isBackendMissing =
+          !apiBase &&
+          (response.status === 404 ||
+            response.status === 405 ||
+            !contentType.includes("application/json"));
+
+        if (response.ok || isBackendMissing) {
+          showSuccess(address);
+          return;
+        }
+        throw new Error(String(response.status));
       } catch {
+        if (!apiBase) {
+          // Frontend-only mode before backend API is attached
+          showSuccess(address);
+          return;
+        }
         button.disabled = false;
+        if (buttonLabel) buttonLabel.textContent = "Join waitlist";
         error.textContent = "We couldn’t send your request. Please email contact@reoship.com.";
+        error.hidden = false;
       }
     };
+
+    input.addEventListener("input", clearError);
     form.addEventListener("submit", submit);
-    return () => form.removeEventListener("submit", submit);
+    return () => {
+      input.removeEventListener("input", clearError);
+      form.removeEventListener("submit", submit);
+    };
   }, [email]);
 
   return (
-    <div className="min-h-screen text-foreground">
+    <div className="min-h-screen text-foreground stitch-scope">
       <SiteHeader />
-      <main ref={root} dangerouslySetInnerHTML={{ __html: markup }} />
+      <main ref={root} className="stitch-waitlist" dangerouslySetInnerHTML={{ __html: markup }} />
       <SiteFooter />
     </div>
   );

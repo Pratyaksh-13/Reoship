@@ -1,125 +1,408 @@
-<div class="relative min-h-screen flex flex-col overflow-hidden bg-light-inverse-surface text-light-inverse-on-surface">
-<div class="access-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-<div class="relative z-10 flex-1 flex items-center justify-center px-page-margin py-16 overflow-hidden">
-      <!-- Faint White Port Gate & Terminal Entry Graphic Background -->
-      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" class="w-full h-full text-light-inverse-on-surface opacity-[0.14]" fill="none">
-          <!-- Horizon & Waterline -->
-          <line x1="0" y1="600" x2="1440" y2="600" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.75"></line>
-          <path d="M0 618 Q90 613 180 618 T360 618 T540 618 T720 618 T900 618 T1080 618 T1260 618 T1440 618" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"></path>
-          <path d="M50 638 Q140 633 230 638 T410 638 T590 638 T770 638 T950 638 T1130 638 T1310 638 T1440 638" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.3"></path>
+<div
+  class="relative min-h-screen flex flex-col overflow-hidden bg-light-inverse-surface text-light-inverse-on-surface"
+>
+  <div class="access-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+  <div
+    class="relative z-10 flex-1 flex items-center justify-center px-page-margin py-16 overflow-hidden"
+  >
+    <!-- Faint White Port Gate & Terminal Entry Graphic Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <svg
+        viewBox="0 0 1440 720"
+        preserveAspectRatio="xMidYMax slice"
+        class="w-full h-full text-light-inverse-on-surface opacity-[0.14]"
+        fill="none"
+      >
+        <!-- Horizon & Waterline -->
+        <line
+          x1="0"
+          y1="600"
+          x2="1440"
+          y2="600"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-opacity="0.75"
+        ></line>
+        <path
+          d="M0 618 Q90 613 180 618 T360 618 T540 618 T720 618 T900 618 T1080 618 T1260 618 T1440 618"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-opacity="0.4"
+        ></path>
+        <path
+          d="M50 638 Q140 633 230 638 T410 638 T590 638 T770 638 T950 638 T1130 638 T1310 638 T1440 638"
+          stroke="currentColor"
+          stroke-width="0.9"
+          stroke-opacity="0.3"
+        ></path>
 
-          <!-- Left Port Security Gatehouse & Automated Inspection Portal -->
-          <g stroke="currentColor" stroke-width="1.4">
-            <rect x="0" y="564" width="420" height="36" fill="currentColor" fill-opacity="0.07"></rect>
-            <!-- Gatehouse & Overhead Scanner Gantry -->
-            <rect x="34" y="470" width="110" height="94" fill="currentColor" fill-opacity="0.1"></rect>
-            <rect x="26" y="456" width="126" height="14" fill="currentColor" fill-opacity="0.18"></rect>
-            <rect x="50" y="492" width="32" height="24" fill="currentColor" fill-opacity="0.12"></rect>
-            <rect x="96" y="492" width="32" height="24" fill="currentColor" fill-opacity="0.12"></rect>
-            <!-- Automated Port Gate Canopy -->
-            <line x1="176" y1="564" x2="176" y2="418" stroke-width="1.8"></line>
-            <line x1="296" y1="564" x2="296" y2="418" stroke-width="1.8"></line>
-            <rect x="164" y="402" width="144" height="18" fill="currentColor" fill-opacity="0.18"></rect>
-            <line x1="184" y1="420" x2="184" y2="442" stroke-dasharray="4 4"></line>
-            <line x1="236" y1="420" x2="236" y2="442" stroke-dasharray="4 4"></line>
-            <line x1="288" y1="420" x2="288" y2="442" stroke-dasharray="4 4"></line>
-            <!-- Barrier Arm -->
-            <line x1="176" y1="538" x2="226" y2="516" stroke-width="1.6"></line>
-            <!-- Drayage Truck Entering Gate -->
-            <rect x="206" y="544" width="46" height="12" fill="currentColor" fill-opacity="0.18"></rect>
-            <rect x="212" y="524" width="40" height="20" fill="currentColor" fill-opacity="0.14"></rect>
-            <path d="M252 536 L268 536 L272 546 L272 556 L252 556 Z" fill="currentColor" fill-opacity="0.22"></path>
-            <circle cx="216" cy="557" r="4" fill="currentColor" fill-opacity="0.35"></circle>
-            <circle cx="228" cy="557" r="4" fill="currentColor" fill-opacity="0.35"></circle>
-            <circle cx="264" cy="557" r="4" fill="currentColor" fill-opacity="0.35"></circle>
-            <!-- Stacked Containers Behind Gate -->
-            <rect x="320" y="538" width="56" height="26" fill="currentColor" fill-opacity="0.14"></rect>
-            <rect x="320" y="512" width="56" height="26" fill="currentColor" fill-opacity="0.08"></rect>
-            <rect x="320" y="486" width="56" height="26" fill="currentColor" fill-opacity="0.16"></rect>
-          </g>
+        <!-- Left Port Security Gatehouse & Automated Inspection Portal -->
+        <g stroke="currentColor" stroke-width="1.4">
+          <rect
+            x="0"
+            y="564"
+            width="420"
+            height="36"
+            fill="currentColor"
+            fill-opacity="0.07"
+          ></rect>
+          <!-- Gatehouse & Overhead Scanner Gantry -->
+          <rect
+            x="34"
+            y="470"
+            width="110"
+            height="94"
+            fill="currentColor"
+            fill-opacity="0.1"
+          ></rect>
+          <rect
+            x="26"
+            y="456"
+            width="126"
+            height="14"
+            fill="currentColor"
+            fill-opacity="0.18"
+          ></rect>
+          <rect
+            x="50"
+            y="492"
+            width="32"
+            height="24"
+            fill="currentColor"
+            fill-opacity="0.12"
+          ></rect>
+          <rect
+            x="96"
+            y="492"
+            width="32"
+            height="24"
+            fill="currentColor"
+            fill-opacity="0.12"
+          ></rect>
+          <!-- Automated Port Gate Canopy -->
+          <line x1="176" y1="564" x2="176" y2="418" stroke-width="1.8"></line>
+          <line x1="296" y1="564" x2="296" y2="418" stroke-width="1.8"></line>
+          <rect
+            x="164"
+            y="402"
+            width="144"
+            height="18"
+            fill="currentColor"
+            fill-opacity="0.18"
+          ></rect>
+          <line x1="184" y1="420" x2="184" y2="442" stroke-dasharray="4 4"></line>
+          <line x1="236" y1="420" x2="236" y2="442" stroke-dasharray="4 4"></line>
+          <line x1="288" y1="420" x2="288" y2="442" stroke-dasharray="4 4"></line>
+          <!-- Barrier Arm -->
+          <line x1="176" y1="538" x2="226" y2="516" stroke-width="1.6"></line>
+          <!-- Drayage Truck Entering Gate -->
+          <rect
+            x="206"
+            y="544"
+            width="46"
+            height="12"
+            fill="currentColor"
+            fill-opacity="0.18"
+          ></rect>
+          <rect
+            x="212"
+            y="524"
+            width="40"
+            height="20"
+            fill="currentColor"
+            fill-opacity="0.14"
+          ></rect>
+          <path
+            d="M252 536 L268 536 L272 546 L272 556 L252 556 Z"
+            fill="currentColor"
+            fill-opacity="0.22"
+          ></path>
+          <circle cx="216" cy="557" r="4" fill="currentColor" fill-opacity="0.35"></circle>
+          <circle cx="228" cy="557" r="4" fill="currentColor" fill-opacity="0.35"></circle>
+          <circle cx="264" cy="557" r="4" fill="currentColor" fill-opacity="0.35"></circle>
+          <!-- Stacked Containers Behind Gate -->
+          <rect
+            x="320"
+            y="538"
+            width="56"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.14"
+          ></rect>
+          <rect
+            x="320"
+            y="512"
+            width="56"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.08"
+          ></rect>
+          <rect
+            x="320"
+            y="486"
+            width="56"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.16"
+          ></rect>
+        </g>
 
-          <!-- Center-Background Harbor Channel & Approaching Feeder Vessel -->
-          <g stroke="currentColor" stroke-width="1.2" stroke-opacity="0.65">
-            <!-- Distant Harbor Bridge / Cranes -->
-            <path d="M490 600 Q720 510 950 600" stroke-opacity="0.35"></path>
-            <line x1="580" y1="556" x2="580" y2="600" stroke-opacity="0.35"></line>
-            <line x1="860" y1="556" x2="860" y2="600" stroke-opacity="0.35"></line>
-            <!-- Feeder Vessel -->
-            <path d="M610 564 L810 564 L836 544 L824 600 L624 600 Z" fill="currentColor" fill-opacity="0.1"></path>
-            <rect x="636" y="526" width="38" height="38" fill="currentColor" fill-opacity="0.14"></rect>
-            <rect x="632" y="518" width="46" height="8" fill="currentColor" fill-opacity="0.2"></rect>
-            <rect x="684" y="544" width="34" height="20" fill="currentColor" fill-opacity="0.14"></rect>
-            <rect x="722" y="544" width="34" height="20" fill="currentColor" fill-opacity="0.08"></rect>
-            <rect x="760" y="544" width="34" height="20" fill="currentColor" fill-opacity="0.14"></rect>
-            <rect x="702" y="524" width="34" height="20" fill="currentColor" fill-opacity="0.12"></rect>
-            <rect x="740" y="524" width="34" height="20" fill="currentColor" fill-opacity="0.16"></rect>
-          </g>
+        <!-- Center-Background Harbor Channel & Approaching Feeder Vessel -->
+        <g stroke="currentColor" stroke-width="1.2" stroke-opacity="0.65">
+          <!-- Distant Harbor Bridge / Cranes -->
+          <path d="M490 600 Q720 510 950 600" stroke-opacity="0.35"></path>
+          <line x1="580" y1="556" x2="580" y2="600" stroke-opacity="0.35"></line>
+          <line x1="860" y1="556" x2="860" y2="600" stroke-opacity="0.35"></line>
+          <!-- Feeder Vessel -->
+          <path
+            d="M610 564 L810 564 L836 544 L824 600 L624 600 Z"
+            fill="currentColor"
+            fill-opacity="0.1"
+          ></path>
+          <rect
+            x="636"
+            y="526"
+            width="38"
+            height="38"
+            fill="currentColor"
+            fill-opacity="0.14"
+          ></rect>
+          <rect x="632" y="518" width="46" height="8" fill="currentColor" fill-opacity="0.2"></rect>
+          <rect
+            x="684"
+            y="544"
+            width="34"
+            height="20"
+            fill="currentColor"
+            fill-opacity="0.14"
+          ></rect>
+          <rect
+            x="722"
+            y="544"
+            width="34"
+            height="20"
+            fill="currentColor"
+            fill-opacity="0.08"
+          ></rect>
+          <rect
+            x="760"
+            y="544"
+            width="34"
+            height="20"
+            fill="currentColor"
+            fill-opacity="0.14"
+          ></rect>
+          <rect
+            x="702"
+            y="524"
+            width="34"
+            height="20"
+            fill="currentColor"
+            fill-opacity="0.12"
+          ></rect>
+          <rect
+            x="740"
+            y="524"
+            width="34"
+            height="20"
+            fill="currentColor"
+            fill-opacity="0.16"
+          ></rect>
+        </g>
 
-          <!-- Right Terminal Berth, RMG Crane & Port Control Beacon -->
-          <g stroke="currentColor" stroke-width="1.4">
-            <rect x="1020" y="564" width="420" height="36" fill="currentColor" fill-opacity="0.07"></rect>
-            <!-- Terminal Quay Cranes & Container Block -->
-            <rect x="1064" y="538" width="58" height="26" fill="currentColor" fill-opacity="0.16"></rect>
-            <rect x="1126" y="538" width="58" height="26" fill="currentColor" fill-opacity="0.08"></rect>
-            <rect x="1188" y="538" width="58" height="26" fill="currentColor" fill-opacity="0.14"></rect>
-            <rect x="1064" y="512" width="58" height="26" fill="currentColor" fill-opacity="0.08"></rect>
-            <rect x="1126" y="512" width="58" height="26" fill="currentColor" fill-opacity="0.18"></rect>
-            <rect x="1126" y="486" width="58" height="26" fill="currentColor" fill-opacity="0.12"></rect>
-            <!-- Automated RMG Crane Span -->
-            <line x1="1050" y1="564" x2="1050" y2="432" stroke-width="1.6"></line>
-            <line x1="1260" y1="564" x2="1260" y2="432" stroke-width="1.6"></line>
-            <line x1="1038" y1="432" x2="1272" y2="432" stroke-width="2.2"></line>
-            <line x1="1038" y1="442" x2="1272" y2="442" stroke-width="1.1"></line>
-            <rect x="1138" y="442" width="28" height="12" fill="currentColor" fill-opacity="0.25"></rect>
-            <line x1="1146" y1="454" x2="1146" y2="478"></line>
-            <line x1="1158" y1="454" x2="1158" y2="478"></line>
-            <!-- Port Radar & Telemetry Tower -->
-            <rect x="1310" y="468" width="96" height="96" fill="currentColor" fill-opacity="0.09"></rect>
-            <rect x="1344" y="376" width="26" height="92" fill="currentColor" fill-opacity="0.12"></rect>
-            <polygon points="1334,376 1380,376 1372,354 1342,354" fill="currentColor" fill-opacity="0.2"></polygon>
-            <line x1="1357" y1="354" x2="1357" y2="324"></line>
-            <circle cx="1357" cy="324" r="24" stroke-dasharray="5 5" stroke-opacity="0.45"></circle>
-            <circle cx="1357" cy="324" r="44" stroke-dasharray="6 8" stroke-opacity="0.3"></circle>
-          </g>
-        </svg>
-        <div class="absolute inset-0" style="background: radial-gradient(ellipse 44% 56% at 50% 48%, rgba(3, 17, 48, 0.78) 0%, rgba(3, 17, 48, 0.28) 72%, rgba(3, 17, 48, 0) 100%);"></div>
-      </div>
-
-      <div class="relative z-10 w-full max-w-2xl flex flex-col items-center text-center gap-gutter-lg">
-        <div class="flex flex-col items-center gap-gutter-sm">
-          <h1 class="font-display text-display-md-mobile md:text-display-md text-light-inverse-on-surface text-balance" data-design-text-token="display-md">
-            Limited Access Only
-          </h1>
-          <p class="font-body text-body-lg text-dark-on-surface-variant" data-design-text-token="body-lg">
-            Leave your work email to request early access.
-          </p>
-        </div>
-
-        <!-- Waitlist Request Bar -->
-        <form id="waitlist-form" class="w-full max-w-md pt-gutter-xs">
-          <div class="w-full flex items-center gap-gutter-xs rounded-full bg-light-background border border-light-outline-variant p-gutter-xs pl-gutter-lg focus-within:border-dark-primary-container transition-colors duration-state-change ease-state-change">
-            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 min-w-0 flex items-center text-light-on-background">
-              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Work email</span>
-              <input id="waitlist-email" type="email" required placeholder="Your work email" inputmode="email" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
-            </label>
-            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-dark-secondary-container text-dark-on-secondary-container hover:opacity-90 transition-colors duration-state-change ease-state-change cursor-pointer shrink-0 whitespace-nowrap">
-              <span class="font-label text-label-lg" data-design-text-token="label-lg">Join waitlist</span>
-            </button>
-          </div>
-        </form>
-<p id="waitlist-error" role="alert" class="text-body-sm text-dark-on-surface"></p>
-
-        <div id="waitlist-confirm" hidden class="w-full max-w-md rounded-lg bg-light-primary border border-light-secondary px-gutter-lg py-gutter-md flex items-center justify-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-success text-body-lg" aria-hidden="true">check_circle</span>
-          <span class="font-mono text-mono-sm text-light-inverse-on-surface" data-design-text-token="mono-sm">
-            Request received. We will reach out when a spot opens.
-          </span>
-        </div>
-
-        <a href="/" class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-inverse-primary underline underline-offset-4 hover:text-light-inverse-on-surface transition-colors duration-state-change ease-state-change pt-gutter-sm" data-design-text-token="body-md">
-          <span>Back to home</span>
-        </a>
-      </div>
+        <!-- Right Terminal Berth, RMG Crane & Port Control Beacon -->
+        <g stroke="currentColor" stroke-width="1.4">
+          <rect
+            x="1020"
+            y="564"
+            width="420"
+            height="36"
+            fill="currentColor"
+            fill-opacity="0.07"
+          ></rect>
+          <!-- Terminal Quay Cranes & Container Block -->
+          <rect
+            x="1064"
+            y="538"
+            width="58"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.16"
+          ></rect>
+          <rect
+            x="1126"
+            y="538"
+            width="58"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.08"
+          ></rect>
+          <rect
+            x="1188"
+            y="538"
+            width="58"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.14"
+          ></rect>
+          <rect
+            x="1064"
+            y="512"
+            width="58"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.08"
+          ></rect>
+          <rect
+            x="1126"
+            y="512"
+            width="58"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.18"
+          ></rect>
+          <rect
+            x="1126"
+            y="486"
+            width="58"
+            height="26"
+            fill="currentColor"
+            fill-opacity="0.12"
+          ></rect>
+          <!-- Automated RMG Crane Span -->
+          <line x1="1050" y1="564" x2="1050" y2="432" stroke-width="1.6"></line>
+          <line x1="1260" y1="564" x2="1260" y2="432" stroke-width="1.6"></line>
+          <line x1="1038" y1="432" x2="1272" y2="432" stroke-width="2.2"></line>
+          <line x1="1038" y1="442" x2="1272" y2="442" stroke-width="1.1"></line>
+          <rect
+            x="1138"
+            y="442"
+            width="28"
+            height="12"
+            fill="currentColor"
+            fill-opacity="0.25"
+          ></rect>
+          <line x1="1146" y1="454" x2="1146" y2="478"></line>
+          <line x1="1158" y1="454" x2="1158" y2="478"></line>
+          <!-- Port Radar & Telemetry Tower -->
+          <rect
+            x="1310"
+            y="468"
+            width="96"
+            height="96"
+            fill="currentColor"
+            fill-opacity="0.09"
+          ></rect>
+          <rect
+            x="1344"
+            y="376"
+            width="26"
+            height="92"
+            fill="currentColor"
+            fill-opacity="0.12"
+          ></rect>
+          <polygon
+            points="1334,376 1380,376 1372,354 1342,354"
+            fill="currentColor"
+            fill-opacity="0.2"
+          ></polygon>
+          <line x1="1357" y1="354" x2="1357" y2="324"></line>
+          <circle cx="1357" cy="324" r="24" stroke-dasharray="5 5" stroke-opacity="0.45"></circle>
+          <circle cx="1357" cy="324" r="44" stroke-dasharray="6 8" stroke-opacity="0.3"></circle>
+        </g>
+      </svg>
+      <div
+        class="absolute inset-0"
+        style="
+          background: radial-gradient(
+            ellipse 44% 56% at 50% 48%,
+            rgba(3, 17, 48, 0.78) 0%,
+            rgba(3, 17, 48, 0.28) 72%,
+            rgba(3, 17, 48, 0) 100%
+          );
+        "
+      ></div>
     </div>
+
+    <div
+      class="relative z-10 w-full max-w-2xl flex flex-col items-center text-center gap-gutter-lg"
+    >
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <h1
+          class="font-display text-display-md-mobile md:text-display-md text-light-inverse-on-surface text-balance"
+          data-design-text-token="display-md"
+        >
+          Limited Access Only
+        </h1>
+        <p
+          class="font-body text-body-lg text-dark-on-surface-variant"
+          data-design-text-token="body-lg"
+        >
+          Leave your work email to request early access.
+        </p>
+      </div>
+
+      <!-- Waitlist Request Bar -->
+      <form id="waitlist-form" novalidate class="w-full max-w-md pt-gutter-xs">
+        <div
+          class="w-full flex items-center gap-gutter-xs rounded-full bg-light-background border border-light-outline-variant p-gutter-xs pl-4 sm:pl-gutter-lg focus-within:border-dark-primary-container transition-colors duration-state-change ease-state-change"
+        >
+          <label
+            data-component-id="input-field-icon"
+            data-component-type="input-field"
+            data-component-variant="with-icon"
+            class="flex-1 min-w-0 flex items-center text-light-on-background"
+          >
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md"
+              >Work email</span
+            >
+            <input
+              id="waitlist-email"
+              type="email"
+              required
+              placeholder="Your work email"
+              inputmode="email"
+              class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
+            />
+          </label>
+          <button
+            type="submit"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center px-4 sm:px-gutter-lg py-gutter-sm rounded-full bg-dark-secondary-container text-dark-on-secondary-container hover:opacity-90 transition-all duration-state-change ease-state-change cursor-pointer shrink-0 whitespace-nowrap"
+          >
+            <span class="font-label text-label-lg" data-design-text-token="label-lg"
+              >Join waitlist</span
+            >
+          </button>
+        </div>
+      </form>
+      <p id="waitlist-error" role="alert" hidden class="text-body-sm text-dark-error"></p>
+
+      <div
+        id="waitlist-confirm"
+        hidden
+        class="w-full max-w-md rounded-lg bg-light-primary border border-light-secondary px-gutter-lg py-gutter-md flex items-center justify-center gap-gutter-sm"
+      >
+        <span class="material-symbols-outlined text-success text-body-lg" aria-hidden="true"
+          >check_circle</span
+        >
+        <span
+          class="font-mono text-mono-sm text-light-inverse-on-surface"
+          data-design-text-token="mono-sm"
+        >
+          Request received. We will reach out when a spot opens.
+        </span>
+      </div>
+
+      <a
+        href="/"
+        class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-inverse-primary underline underline-offset-4 hover:text-light-inverse-on-surface transition-colors duration-state-change ease-state-change pt-gutter-sm"
+        data-design-text-token="body-md"
+      >
+        <span>Back to home</span>
+      </a>
+    </div>
+  </div>
 </div>
