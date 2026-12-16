@@ -60,14 +60,8 @@ function Index() {
           <div className="site-container hero-grid">
             <div className="hero-copy">
               <span className="eyebrow">A clearer way to move marine supply</span>
-              <h1 className="hero-title" aria-label="Marine supply, from request to delivery.">
-                <span aria-hidden="true">Marine supply,</span>
-                <span aria-hidden="true">from request</span>
-                <span aria-hidden="true">to delivery.</span>
-              </h1>
-              <p className="hero-description">
-                One platform for cargo, marine supplies, fish and other shipments.
-              </p>
+              <h1 className="hero-title">Marine Logistics Automated</h1>
+              <p className="hero-description">Tell us what you need and pay. Reoship handles sourcing, negotiations, shipping, customs, delivery, and inventory for the maritime industry.</p>
               <div className="hero-actions">
                 <Link to="/waitlist" className="button-primary">
                   Start here <ArrowRight size={18} aria-hidden="true" />

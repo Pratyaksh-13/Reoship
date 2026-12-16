@@ -43,6 +43,7 @@ export function SiteHeader() {
       <div className="site-container header-inner">
         <ReoshipLogo />
         <nav className="desktop-nav" aria-label="Main navigation">
+          <Link to="/thesis" className="nav-link">Our thesis</Link>
           <Link to="/waitlist" className="button-primary">
             Join the waitlist <ArrowRight size={17} aria-hidden="true" />
           </Link>
@@ -64,6 +65,7 @@ export function SiteHeader() {
         data-open={menuOpen}
         aria-label="Mobile navigation"
       >
+        <Link to="/thesis" className="nav-link" onClick={closeMenu}>Our thesis</Link>
         <Link to="/waitlist" className="button-primary" onClick={closeMenu}>
           Join the waitlist <ArrowRight size={17} aria-hidden="true" />
         </Link>
@@ -86,6 +88,7 @@ export function SiteFooter() {
           </div>
           <nav className="footer-column" aria-label="Platform links">
             <h3 className="footer-heading">Platform</h3>
+            <Link to="/thesis">Our thesis</Link>
             <Link to="/" hash="how-it-works">
               How Reoship works
             </Link>
@@ -96,11 +99,11 @@ export function SiteFooter() {
           </nav>
           <nav className="footer-column" aria-label="Connect links">
             <h3 className="footer-heading">Get in touch</h3>
-            <a href="mailto:hello@reoship.com">hello@reoship.com</a>
+            <a href="mailto:contact@reoship.com">contact@reoship.com</a>
             <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
               LinkedIn
             </a>
-            <a href="mailto:hello@reoship.com" className="footer-cta-link">
+            <a href="mailto:contact@reoship.com" className="footer-cta-link">
               <span>Connect</span>
               <ArrowRight size={14} aria-hidden="true" />
             </a>
