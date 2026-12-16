@@ -2269,3 +2269,15 @@ html { scroll-behavior: smooth; }
     .stitch-home > section + section { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 20%; }
   }
 }
+
+@source "./stitch-header.html";
+@source "./stitch-footer.html";
+@source "./stitch-thesis.html";
+@source "./stitch-waitlist.html";
+
+.manifesto-glow {
+      background: radial-gradient(60% 40% at 50% 0%, rgba(49, 146, 252, 0.12) 0%, rgba(3, 17, 48, 0) 100%);
+    }
+.access-glow {
+      background: radial-gradient(60% 50% at 50% 45%, rgba(49, 146, 252, 0.13) 0%, rgba(3, 17, 48, 0) 100%);
+    }
