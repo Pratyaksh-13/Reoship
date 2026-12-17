@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { api, type WorkflowStage } from "@/lib/api";
 import {
   BellRing,
   Check,
@@ -342,6 +344,22 @@ export function WorkflowDemo() {
   const trackRef = useRef<HTMLDivElement>(null);
   const mountedRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [liveSummary, setLiveSummary] = useState<{
+    reference_code: string;
+    vessel_name: string;
+    destination_port: string;
+    stage: WorkflowStage;
+    status_detail: string;
+  } | null>(null);
+
+  useEffect(() => {
+    api
+      .getLatestSummary()
+      .then(({ latest }) => {
+        if (latest) setLiveSummary(latest);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!mountedRef.current) {
@@ -465,8 +483,14 @@ export function WorkflowDemo() {
 
               <div className="wd-preview">
                 <div className="wd-preview-head">
-                  <span className="wd-preview-badge">{activeStep.badge}</span>
-                  <span className="wd-preview-status">{activeStep.status}</span>
+                  <span className="wd-preview-badge">
+                    {liveSummary
+                      ? `${liveSummary.reference_code} · Live ${liveSummary.stage}`
+                      : activeStep.badge}
+                  </span>
+                  <Link to="/request" className="wd-preview-status">
+                    {liveSummary ? "Open Request Desk" : activeStep.status}
+                  </Link>
                 </div>
                 <StepVisualPreview index={activeIndex} />
               </div>

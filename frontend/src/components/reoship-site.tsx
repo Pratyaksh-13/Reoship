@@ -43,6 +43,7 @@ function AnchorMark({ waveClass }: { waveClass: string }) {
 export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isThesis = pathname === "/thesis";
+  const isRequest = pathname === "/request";
   const isWaitlist = pathname === "/waitlist";
 
   return (
@@ -62,6 +63,18 @@ export function SiteHeader() {
         </Link>
 
         <nav className="flex items-center gap-3 sm:gap-gutter-xl min-w-0" aria-label="Primary">
+          <Link
+            to="/request"
+            aria-current={isRequest ? "page" : undefined}
+            className={`inline-block font-mono text-[11px] sm:text-mono-sm uppercase tracking-wider transition-colors duration-state-change ease-state-change whitespace-nowrap ${
+              isRequest
+                ? "text-light-secondary font-semibold"
+                : "text-light-primary hover:text-light-secondary"
+            }`}
+            data-design-text-token="mono-sm"
+          >
+            Request Desk
+          </Link>
           <Link
             to="/thesis"
             aria-current={isThesis ? "page" : undefined}
@@ -158,7 +171,6 @@ export function SiteFooter() {
               supplies, chilled fish, and port shipments.
             </p>
           </div>
-
           <div className="flex flex-wrap sm:flex-nowrap items-start gap-gutter-xl md:gap-20">
             <div className="flex flex-col gap-gutter-sm">
               <span
@@ -167,6 +179,13 @@ export function SiteFooter() {
               >
                 Platform
               </span>
+              <Link
+                to="/request"
+                className="font-body text-body-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change whitespace-nowrap"
+                data-design-text-token="body-sm"
+              >
+                Request Desk
+              </Link>
               <Link
                 to="/thesis"
                 className="font-body text-body-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change whitespace-nowrap"

@@ -2092,6 +2092,404 @@ textarea {
   }
 }
 
+.request-page {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  min-height: calc(100vh - 5.1rem);
+}
+
+.request-topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 1.75rem;
+}
+
+.request-title {
+  margin: 0.75rem 0 0.65rem;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+
+.request-sub {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.request-login-card,
+.request-user-pill {
+  border: 1px solid color-mix(in oklab, var(--navy) 12%, transparent);
+  border-radius: 1.1rem;
+  background: var(--background);
+  padding: 1rem;
+  box-shadow: 0 18px 36px -28px color-mix(in oklab, var(--navy) 28%, transparent);
+}
+
+.request-user-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.request-user-pill strong {
+  display: block;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+.request-user-pill span {
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.request-role-switch,
+.request-login-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.request-login-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.request-banner {
+  margin-bottom: 1.25rem;
+  border-radius: 0.85rem;
+  padding: 0.8rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.request-banner.is-ok {
+  border: 1px solid color-mix(in oklab, var(--aqua) 45%, transparent);
+  background: color-mix(in oklab, var(--aqua) 12%, var(--background));
+  color: var(--ocean);
+}
+
+.request-banner.is-error {
+  border: 1px solid oklch(0.62 0.2 27 / 40%);
+  background: oklch(0.96 0.02 27);
+  color: oklch(0.45 0.18 27);
+}
+
+.request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.desk-card,
+.pipeline-card {
+  border: 1px solid color-mix(in oklab, var(--navy) 11%, transparent);
+  border-radius: 1.35rem;
+  background: var(--background);
+  box-shadow: 0 24px 52px -38px color-mix(in oklab, var(--navy) 28%, transparent);
+  overflow: hidden;
+}
+
+.desk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  padding: 0.9rem 1.25rem;
+}
+
+.desk-dot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.desk-green-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: oklch(0.64 0.17 152);
+}
+
+.desk-status-tag {
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+.desk-body {
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.desk-prompt-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+}
+
+.desk-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.desk-pill {
+  border: 1px solid color-mix(in oklab, var(--navy) 14%, transparent);
+  border-radius: 999px;
+  background: var(--background);
+  padding: 0.38rem 0.85rem;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.desk-pill.is-selected {
+  border-color: var(--ocean);
+  background: color-mix(in oklab, var(--ocean) 8%, var(--foam));
+  color: var(--ocean);
+  font-weight: 700;
+}
+
+.desk-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.desk-meta-grid label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.desk-attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  border-radius: 999px;
+  background: var(--foam);
+  padding: 0.35rem 0.8rem;
+  color: var(--ocean);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.desk-attachment-chip button {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.desk-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  border: 1px solid color-mix(in oklab, var(--navy) 14%, transparent);
+  border-radius: 1rem;
+  background: var(--foam);
+  padding: 0.65rem 0.75rem;
+}
+
+.desk-textarea {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  resize: vertical;
+  color: var(--navy);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.desk-send-btn {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ocean);
+  color: oklch(1 0 0);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.desk-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pipeline-card {
+  padding: 1.25rem;
+}
+
+.pipeline-order-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.pipeline-empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.pipeline-empty h3 {
+  margin: 0.65rem 0 0.4rem;
+  color: var(--navy);
+}
+
+.pipeline-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pipeline-head h3 {
+  margin: 0.35rem 0 0.2rem;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+}
+
+.pipeline-stages {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 1.15rem 0;
+}
+
+.pipeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
+.pipeline-step-dot {
+  display: grid;
+  width: 1.45rem;
+  height: 1.45rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--foam);
+  color: var(--navy);
+}
+
+.pipeline-step.is-done .pipeline-step-dot,
+.pipeline-step.is-current .pipeline-step-dot {
+  background: var(--ocean);
+  color: oklch(1 0 0);
+}
+
+.pipeline-step.is-current {
+  color: var(--ocean);
+}
+
+.pipeline-actions {
+  border-top: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--navy) 8%, transparent);
+  padding-block: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pipeline-quote-box h4,
+.pipeline-meta-split h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.65rem;
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.pipeline-inline-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.pipeline-meta-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.pipeline-log {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.pipeline-log-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+}
+
+.pipeline-log-row strong {
+  border-radius: 0.35rem;
+  background: var(--foam);
+  padding: 0.15rem 0.45rem;
+  color: var(--ocean);
+  font-size: 0.68rem;
+}
+
+@media (max-width: 960px) {
+  .request-topbar,
+  .request-grid,
+  .pipeline-meta-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pipeline-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .request-login-fields,
+  .desk-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
