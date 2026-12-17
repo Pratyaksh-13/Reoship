@@ -389,7 +389,7 @@ if (process.argv[1] && process.argv[1].endsWith("server.mjs")) {
   const port = Number(process.env.PORT || 8000);
   const db = openDatabase();
   runMigrations(db);
-  seedDatabase(db);
+  if (process.env.SEED_DEMO === "true") seedDatabase(db);
   const server = createAppServer(db);
   server.listen(port, () => {
     console.log(`Reoship backend listening on http://localhost:${port}`);
