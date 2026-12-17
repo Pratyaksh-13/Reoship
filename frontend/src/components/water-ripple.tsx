@@ -139,7 +139,7 @@ export function WaterRippleCanvas() {
 
       for (let i = 0; i < LINE_COUNT; i++) {
         const baseY = ((i + 0.7) / (LINE_COUNT + 0.4)) * height;
-        const alpha = 0.065 + (i % 3) * 0.015 + contourPulse * 0.065;
+        const alpha = 0.042 + (i % 3) * 0.012 + contourPulse * 0.05;
         ctx.beginPath();
         ctx.lineWidth = i % 2 === 0 ? 1.45 : 1.05;
         ctx.strokeStyle =

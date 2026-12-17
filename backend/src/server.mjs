@@ -180,15 +180,15 @@ export function createAppServer(db) {
       // Waitlist persistence
       if (method === "POST" && pathname === "/api/waitlist") {
         const body = await readJsonBody(req);
-        const name = String(body.name || "").trim();
         const email = String(body.email || "").trim();
-        const company = String(body.company || "").trim();
-        const role = String(body.role || "").trim();
-        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !company || !role) {
-          throw Object.assign(new Error("Name, valid work email, company, and role are required."), {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          throw Object.assign(new Error("Enter a valid work email address."), {
             statusCode: 400,
           });
         }
+        const name = String(body.name || "").trim() || email.split("@")[0];
+        const company = String(body.company || "").trim() || "Waitlist Lead";
+        const role = String(body.role || "").trim() || "Other";
         const resInsert = db
           .prepare(
             "INSERT INTO waitlist_leads (name, email, company, phone, role, main_port, needs) VALUES (?, ?, ?, ?, ?, ?, ?)",

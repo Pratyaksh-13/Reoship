@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { validateWaitlist, type WaitlistValues } from "@/lib/waitlist-validation";
+import {
+  validateWaitlist,
+  validateWorkEmail,
+  type WaitlistValues,
+} from "@/lib/waitlist-validation";
 
 const validValues: WaitlistValues = {
   name: "Alex Morgan",
@@ -32,5 +36,11 @@ describe("validateWaitlist", () => {
 
   it("accepts the required values without optional phone, port, or needs details", () => {
     expect(validateWaitlist(validValues)).toEqual({});
+  });
+
+  it("validates standalone work emails for waitlist bars", () => {
+    expect(validateWorkEmail("")).toBe("Please enter your work email.");
+    expect(validateWorkEmail("bad-email")).toBe("Enter a valid email address.");
+    expect(validateWorkEmail("ops@reoship.com")).toBeUndefined();
   });
 });
