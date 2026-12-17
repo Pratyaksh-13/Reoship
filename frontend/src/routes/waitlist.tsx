@@ -4,6 +4,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { SiteFooter, SiteHeader } from "@/components/reoship-site";
+import { api } from "@/lib/api";
 import {
   validateWaitlist,
   type WaitlistErrors,
@@ -43,13 +44,25 @@ function WaitlistPage() {
     needs: "",
   }));
   const [errors, setErrors] = useState<WaitlistErrors>({});
+  const [submitError, setSubmitError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  function submitWaitlist(event: FormEvent<HTMLFormElement>) {
+  async function submitWaitlist(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validateWaitlist(values);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) setSubmitted(true);
+    setSubmitError("");
+    if (Object.keys(nextErrors).length > 0) return;
+    setSubmitting(true);
+    try {
+      await api.submitWaitlist(values);
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : "Could not save waitlist entry.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function clearError(field: keyof WaitlistErrors) {
@@ -231,8 +244,14 @@ function WaitlistPage() {
                     placeholder="Tell us about the supplies or shipments you handle."
                   />
                 </div>
-                <button className="button-primary waitlist-submit" type="submit">
-                  Join the waitlist <ArrowRight size={18} aria-hidden="true" />
+                {submitError ? (
+                  <p className="field-error form-field-wide" role="alert">
+                    {submitError}
+                  </p>
+                ) : null}
+                <button className="button-primary waitlist-submit" type="submit" disabled={submitting}>
+                  {submitting ? "Saving..." : "Join the waitlist"}{" "}
+                  <ArrowRight size={18} aria-hidden="true" />
                 </button>
               </form>
             </>

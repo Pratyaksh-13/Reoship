@@ -43,6 +43,11 @@ export function SiteHeader() {
       <div className="site-container header-inner">
         <ReoshipLogo />
         <nav className="desktop-nav" aria-label="Main navigation">
+          <div className="desktop-nav-links">
+            <Link to="/request" className="nav-link">
+              Request Desk
+            </Link>
+          </div>
           <Link to="/waitlist" className="button-primary">
             Join the waitlist <ArrowRight size={17} aria-hidden="true" />
           </Link>
@@ -64,6 +69,9 @@ export function SiteHeader() {
         data-open={menuOpen}
         aria-label="Mobile navigation"
       >
+        <Link to="/request" className="nav-link" onClick={closeMenu}>
+          Request Desk
+        </Link>
         <Link to="/waitlist" className="button-primary" onClick={closeMenu}>
           Join the waitlist <ArrowRight size={17} aria-hidden="true" />
         </Link>
@@ -86,6 +94,7 @@ export function SiteFooter() {
           </div>
           <nav className="footer-column" aria-label="Platform links">
             <h3 className="footer-heading">Platform</h3>
+            <Link to="/request">Request Desk</Link>
             <Link to="/" hash="how-it-works">
               How Reoship works
             </Link>

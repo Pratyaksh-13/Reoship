@@ -30,3 +30,7 @@ logs/
 # Local codebase summary (not pushed to GitHub)
 CODEBASE_SUMMARY.txt
 
+# Backend SQLite database & uploaded files
+backend/data/
+backend/uploads/
+
