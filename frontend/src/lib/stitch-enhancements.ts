@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react";
 import { useNavigate } from "@tanstack/react-router";
 
-const INTERNAL_ROUTES = new Set(["/", "/thesis", "/waitlist"]);
+const INTERNAL_ROUTES = new Set(["/", "/thesis", "/waitlist", "/login", "/workspace", "/request"]);
 
 /**
  * Enhances raw Stitch HTML containers with SPA link routing, smooth hash scrolling,
@@ -47,7 +47,9 @@ export function useStitchEnhancements(containerRef: RefObject<HTMLElement | null
 
       if (INTERNAL_ROUTES.has(href)) {
         event.preventDefault();
-        void navigate({ to: href as "/" | "/thesis" | "/waitlist" });
+        void navigate({
+          to: href as "/" | "/thesis" | "/waitlist" | "/login" | "/workspace" | "/request",
+        });
       }
     }
 

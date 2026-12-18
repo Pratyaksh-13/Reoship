@@ -43,7 +43,7 @@ function AnchorMark({ waveClass }: { waveClass: string }) {
 export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isThesis = pathname === "/thesis";
-  const isRequest = pathname === "/request";
+  const isPortal = pathname === "/login" || pathname === "/workspace" || pathname === "/request";
   const isWaitlist = pathname === "/waitlist";
 
   return (
@@ -62,19 +62,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-3 sm:gap-gutter-xl min-w-0" aria-label="Primary">
-          <Link
-            to="/request"
-            aria-current={isRequest ? "page" : undefined}
-            className={`inline-block font-mono text-[11px] sm:text-mono-sm uppercase tracking-wider transition-colors duration-state-change ease-state-change whitespace-nowrap ${
-              isRequest
-                ? "text-light-secondary font-semibold"
-                : "text-light-primary hover:text-light-secondary"
-            }`}
-            data-design-text-token="mono-sm"
-          >
-            Request Desk
-          </Link>
+        <nav className="flex items-center gap-2.5 sm:gap-gutter-xl min-w-0" aria-label="Primary">
           <Link
             to="/thesis"
             aria-current={isThesis ? "page" : undefined}
@@ -85,7 +73,19 @@ export function SiteHeader() {
             }`}
             data-design-text-token="mono-sm"
           >
-            Our thesis
+            Thesis
+          </Link>
+          <Link
+            to="/login"
+            aria-current={isPortal ? "page" : undefined}
+            className={`inline-block font-mono text-[11px] sm:text-mono-sm uppercase tracking-wider transition-colors duration-state-change ease-state-change whitespace-nowrap ${
+              isPortal
+                ? "text-light-secondary font-semibold"
+                : "text-light-primary hover:text-light-secondary"
+            }`}
+            data-design-text-token="mono-sm"
+          >
+            {pathname === "/workspace" ? "Workspace" : "Login"}
           </Link>
           <Link
             to="/waitlist"
@@ -99,10 +99,11 @@ export function SiteHeader() {
               className="font-label text-[13px] leading-[18px] sm:text-label-lg"
               data-design-text-token="label-lg"
             >
-              Join the waitlist
+              <span className="sm:hidden">Waitlist</span>
+              <span className="hidden sm:inline">Join the waitlist</span>
             </span>
             <span
-              className="material-symbols-outlined text-body-md sm:text-body-lg transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5"
+              className="material-symbols-outlined hidden sm:inline-block text-body-md sm:text-body-lg transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5"
               aria-hidden="true"
             >
               arrow_forward
@@ -180,11 +181,11 @@ export function SiteFooter() {
                 Platform
               </span>
               <Link
-                to="/request"
+                to="/login"
                 className="font-body text-body-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change whitespace-nowrap"
                 data-design-text-token="body-sm"
               >
-                Request Desk
+                Login
               </Link>
               <Link
                 to="/thesis"

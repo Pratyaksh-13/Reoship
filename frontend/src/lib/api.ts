@@ -11,15 +11,7 @@ export interface AuthUser {
 }
 
 export type WorkflowStage =
-  | "REQUEST"
-  | "VERIFY"
-  | "MATCH"
-  | "COMPARE"
-  | "APPROVE"
-  | "PAY"
-  | "CHECK"
-  | "SHIP"
-  | "DELIVER";
+  "REQUEST" | "VERIFY" | "MATCH" | "COMPARE" | "APPROVE" | "PAY" | "CHECK" | "SHIP" | "DELIVER";
 
 export interface RequisitionItem {
   id: number;
@@ -245,7 +237,12 @@ export const api = {
     }),
   recordCheck: (
     id: number,
-    payload: { packingListOk: boolean; certificatesOk: boolean; quantityOk: boolean; notes?: string },
+    payload: {
+      packingListOk: boolean;
+      certificatesOk: boolean;
+      quantityOk: boolean;
+      notes?: string;
+    },
   ) =>
     request<{ requisition: RequisitionDetail }>(`/api/requisitions/${id}/check`, {
       method: "POST",
