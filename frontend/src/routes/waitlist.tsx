@@ -14,12 +14,12 @@ export const Route = createFileRoute("/waitlist")({
       { title: "Join the Reoship waitlist" },
       {
         name: "description",
-        content: "Get early access to Reoship, the clearer way to manage marine supply.",
+        content: "Join the Reoship waitlist for marine supply and port procurement.",
       },
       { property: "og:title", content: "Join the Reoship waitlist" },
       {
         property: "og:description",
-        content: "Get early access to Reoship, the clearer way to manage marine supply.",
+        content: "Join the Reoship waitlist for marine supply and port procurement.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

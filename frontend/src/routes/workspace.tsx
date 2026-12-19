@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useMemo, useState, type FormEvent } from "react";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import {
   Anchor,
   ArrowLeft,
@@ -10,7 +10,6 @@ import {
   ClipboardCheck,
   CreditCard,
   FileCheck2,
-  LogOut,
   PackageCheck,
   RotateCcw,
   Scale,
@@ -82,10 +81,6 @@ const inputClass =
   "w-full rounded-lg border border-light-outline-variant bg-light-background px-3 py-2 font-body text-body-md text-light-on-surface focus:border-dark-secondary-container focus:outline-none";
 
 function WorkspacePage() {
-  const navigate = useNavigate();
-  const [user, setUser] = useState<string | null>(null);
-  const [authChecked, setAuthChecked] = useState(false);
-
   const [draft, setDraft] = useState<PlanRequest>(defaultRequest);
   const [req, setReq] = useState<PlanRequest>(defaultRequest);
   const [stage, setStage] = useState(0);
@@ -102,21 +97,6 @@ function WorkspacePage() {
   });
   const [trackIndex, setTrackIndex] = useState(2);
   const [completedStages, setCompletedStages] = useState<number[]>([]);
-
-  useEffect(() => {
-    let saved: string | null = null;
-    try {
-      saved = window.sessionStorage.getItem("reoship-sample-user");
-    } catch {
-      saved = null;
-    }
-    if (!saved) {
-      void navigate({ to: "/login" });
-      return;
-    }
-    setUser(saved);
-    setAuthChecked(true);
-  }, [navigate]);
 
   const plan = useMemo(() => buildPlan(req), [req]);
   const chosenIndex = pick ?? plan.recommended;
@@ -158,29 +138,6 @@ function WorkspacePage() {
     setCheckedItems({ qty: true, spec: true, cert: false, seal: false });
     setTrackIndex(2);
     setCompletedStages([]);
-  }
-
-  function signOut() {
-    try {
-      window.sessionStorage.removeItem("reoship-sample-user");
-    } catch {
-      // Ignore storage blocks
-    }
-    void navigate({ to: "/login" });
-  }
-
-  if (!authChecked || !user) {
-    return (
-      <div className="min-h-screen flex flex-col stitch-scope bg-light-surface-container-low">
-        <SiteHeader />
-        <main className="flex-1 flex items-center justify-center p-8">
-          <p className="font-mono text-mono-sm text-light-on-surface-variant">
-            Loading buyer workspace…
-          </p>
-        </main>
-        <SiteFooter />
-      </div>
-    );
   }
 
   const stageMeta = [
@@ -398,18 +355,14 @@ function WorkspacePage() {
         <section className="border-b border-light-outline-variant bg-light-background">
           <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-6 sm:py-8 flex flex-col gap-5">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1">
                 <span className="inline-flex items-center gap-2 font-mono text-mono-xs uppercase tracking-wider text-light-primary">
-                  <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
-                  Reoship Workspace · Sample Procurement Prototype
+                  <span className="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true" />
+                  Interactive demo · Simulated data
                 </span>
                 <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-                  Tell Reoship what you need and by when.
+                  10-stage marine procurement
                 </h1>
-                <p className="font-body text-body-md text-light-on-surface-variant max-w-2xl">
-                  Explore the complete 10-stage procurement flow after login—with AI-generated
-                  recommendations and suggested actions at every step.
-                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
@@ -423,16 +376,14 @@ function WorkspacePage() {
                   className="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-background px-3 py-1.5 font-mono text-mono-xs text-light-on-surface-variant hover:text-light-on-surface cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                  Reset flow
+                  Reset
                 </button>
-                <button
-                  type="button"
-                  onClick={signOut}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-background px-3 py-1.5 font-mono text-mono-xs text-light-primary hover:bg-light-surface-container cursor-pointer"
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-background px-3 py-1.5 font-mono text-mono-xs text-light-primary hover:bg-light-surface-container"
                 >
-                  <LogOut className="w-3 h-3" aria-hidden="true" />
-                  Sign out ({user})
-                </button>
+                  Product login
+                </Link>
               </div>
             </div>
 
@@ -489,10 +440,9 @@ function WorkspacePage() {
           </div>
         </section>
 
-        {/* Main Split Workspace: Left Order Desk / Stage Detail + Right AI Copilot */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-page-margin py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Primary Stage Card */}
-          <div className="lg:col-span-8 flex flex-col gap-5">
+        {/* Primary Centered Stage Workspace */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-page-margin py-8">
+          <div className="flex flex-col gap-5">
             <div className="stitch-card rounded-xl border border-light-outline-variant bg-light-background overflow-hidden">
               <div className="bg-light-surface-container-low border-b border-light-outline-variant px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
@@ -1119,67 +1069,6 @@ function WorkspacePage() {
               </div>
             </div>
           </div>
-
-          {/* Right Column: AI-Generated Recommendations & Suggested Actions */}
-          <aside className="lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-24">
-            <div className="stitch-card rounded-xl bg-light-inverse-surface text-light-inverse-on-surface border border-light-primary p-5 sm:p-6 flex flex-col gap-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono text-mono-xs uppercase tracking-wider text-light-inverse-primary">
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                  AI Recommendation
-                </span>
-                <span className="rounded-full bg-light-primary px-2.5 py-0.5 font-mono text-mono-xs text-light-inverse-on-surface">
-                  Stage {stage + 1}/10
-                </span>
-              </div>
-
-              <h3 className="font-display text-headline-sm text-light-inverse-on-surface">
-                {current.aiTitle}
-              </h3>
-
-              <p className="font-body text-body-md text-dark-on-surface leading-relaxed">
-                {current.aiText}
-              </p>
-
-              <div className="pt-2 border-t border-light-primary flex flex-col gap-2">
-                <span className="font-mono text-mono-xs uppercase tracking-wider text-dark-on-surface-variant">
-                  Suggested actions
-                </span>
-                {current.suggestions.map((action) => (
-                  <button
-                    key={action.label}
-                    type="button"
-                    onClick={action.onClick}
-                    className={`w-full inline-flex items-center justify-between gap-2 rounded-lg px-3.5 py-2.5 font-label text-label-lg text-left transition-opacity cursor-pointer ${
-                      action.primary
-                        ? "bg-dark-secondary-container text-dark-on-secondary-container hover:opacity-90"
-                        : "border border-light-primary bg-light-primary/35 text-light-inverse-on-surface hover:bg-light-primary/60"
-                    }`}
-                  >
-                    <span>{action.label}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-light-outline-variant bg-light-background p-4 flex flex-col gap-2">
-              <div className="flex items-center justify-between font-mono text-mono-xs text-light-on-surface-variant">
-                <span>PROTOTYPE SNAPSHOT</span>
-                <span>{maxReached + 1}/10 reached</span>
-              </div>
-              <div className="flex items-center justify-between text-body-sm">
-                <span className="text-light-on-surface-variant">Estimated landed</span>
-                <span className="font-mono font-semibold text-light-on-surface tabular-nums">
-                  {money(q.total)}
-                </span>
-              </div>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                UI-only frontend prototype using simulated quotes and milestones. No backend calls
-                required.
-              </p>
-            </div>
-          </aside>
         </section>
       </main>
 

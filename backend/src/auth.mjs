@@ -48,7 +48,7 @@ export function getUserFromRequest(db, req) {
   const tokenHash = hashSessionToken(token);
   const row = db
     .prepare(
-      `SELECT u.id, u.email, u.name, u.company, u.role, s.expires_at
+      `SELECT u.id, u.email, u.name, u.company, u.role, u.approved, s.expires_at
        FROM sessions s
        JOIN users u ON u.id = s.user_id
        WHERE s.token_hash = ?`,
@@ -67,6 +67,7 @@ export function getUserFromRequest(db, req) {
     name: row.name,
     company: row.company,
     role: row.role,
+    approved: Boolean(row.approved),
   };
 }
 

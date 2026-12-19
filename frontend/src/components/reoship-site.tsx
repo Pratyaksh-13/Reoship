@@ -85,7 +85,7 @@ export function SiteHeader() {
             }`}
             data-design-text-token="mono-sm"
           >
-            {pathname === "/workspace" ? "Workspace" : "Login"}
+            {pathname === "/workspace" ? "Demo" : pathname === "/request" ? "Workspace" : "Login"}
           </Link>
           <Link
             to="/waitlist"
@@ -195,11 +195,11 @@ export function SiteFooter() {
                 Our thesis
               </Link>
               <Link
-                to="/waitlist"
+                to="/workspace"
                 className="font-body text-body-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change whitespace-nowrap"
                 data-design-text-token="body-sm"
               >
-                Early access
+                Interactive demo
               </Link>
               <Link
                 to="/waitlist"

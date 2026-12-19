@@ -211,7 +211,7 @@ describe("Reoship 9-stage backend workflow", () => {
     assert.ok(deliverRes.data.requisition.activities.length >= 9);
   });
 
-  it("persists waitlist leads", async () => {
+  it("persists waitlist leads without creating product accounts or granting access", async () => {
     const res = await api("/api/waitlist", {
       method: "POST",
       body: {
@@ -224,5 +224,34 @@ describe("Reoship 9-stage backend workflow", () => {
     });
     assert.equal(res.status, 201);
     assert.equal(res.data.status, "saved");
+
+    // Waitlisted user cannot log in
+    const waitlistLogin = await api("/api/auth/login", {
+      method: "POST",
+      body: { email: "alex@ocean.com", password: "any-password" },
+    });
+    assert.equal(waitlistLogin.status, 401);
+
+    // Self-registered user is pending approval and blocked from login
+    const reg = await api("/api/auth/register", {
+      method: "POST",
+      body: {
+        name: "Pending User",
+        email: "pending@ocean.com",
+        company: "Pending Co",
+        password: "strong-password-123",
+        role: "buyer",
+      },
+    });
+    assert.equal(reg.status, 202);
+    assert.equal(reg.data.status, "pending_approval");
+    assert.equal(reg.data.token, undefined);
+
+    const pendingLogin = await api("/api/auth/login", {
+      method: "POST",
+      body: { email: "pending@ocean.com", password: "strong-password-123" },
+    });
+    assert.equal(pendingLogin.status, 403);
+    assert.equal(pendingLogin.data.code, "ACCESS_PENDING");
   });
 });

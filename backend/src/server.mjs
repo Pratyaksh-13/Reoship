@@ -56,6 +56,12 @@ async function readJsonBody(req) {
 
 function requireAuth(user) {
   if (!user) throw Object.assign(new Error("Authentication required."), { statusCode: 401 });
+  if (!user.approved) {
+    throw Object.assign(
+      new Error("Your account is pending approval. Only approved users can access the workspace."),
+      { statusCode: 403, code: "ACCESS_PENDING" },
+    );
+  }
   return user;
 }
 
@@ -110,7 +116,7 @@ export function createAppServer(db) {
         }
         const result = db
           .prepare(
-            "INSERT INTO users (email, name, company, role, password_hash) VALUES (?, ?, ?, ?, ?)",
+            "INSERT INTO users (email, name, company, role, password_hash, approved) VALUES (?, ?, ?, ?, ?, 0)",
           )
           .run(email, name, company, role, hashPassword(password));
         const userId = Number(result.lastInsertRowid);
@@ -119,16 +125,10 @@ export function createAppServer(db) {
             "INSERT INTO suppliers (user_id, name, ports_json, categories_json) VALUES (?, ?, ?, ?)",
           ).run(userId, company, JSON.stringify(["Singapore", "Rotterdam"]), JSON.stringify(["general"]));
         }
-        const session = createSession(db, userId);
-        const createdUser = { id: userId, email, name, company, role };
-        sendJson(
-          res,
-          201,
-          { user: createdUser, token: session.token },
-          {
-            "Set-Cookie": `reoship_session=${encodeURIComponent(session.token)}; Path=/; HttpOnly; SameSite=Lax`,
-          },
-        );
+        sendJson(res, 202, {
+          status: "pending_approval",
+          message: "Access pending approval. You will be able to sign in once access is granted.",
+        });
         return;
       }
 
@@ -139,6 +139,14 @@ export function createAppServer(db) {
         const row = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
         if (!row || !verifyPassword(password, row.password_hash)) {
           throw Object.assign(new Error("Invalid email or password."), { statusCode: 401 });
+        }
+        if (!row.approved) {
+          throw Object.assign(
+            new Error(
+              "Your account is pending approval. Only approved users can access the workspace.",
+            ),
+            { statusCode: 403, code: "ACCESS_PENDING" },
+          );
         }
         const session = createSession(db, row.id);
         sendJson(
@@ -151,6 +159,7 @@ export function createAppServer(db) {
               name: row.name,
               company: row.company,
               role: row.role,
+              approved: true,
             },
             token: session.token,
           },

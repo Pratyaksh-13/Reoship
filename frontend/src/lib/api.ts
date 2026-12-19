@@ -8,6 +8,7 @@ export interface AuthUser {
   name: string;
   company: string;
   role: UserRole;
+  approved?: boolean;
 }
 
 export type WorkflowStage =

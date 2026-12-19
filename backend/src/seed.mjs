@@ -6,7 +6,7 @@ export function seedDatabase(db) {
   if (existing && existing.count > 0) return;
 
   const insertUser = db.prepare(
-    "INSERT INTO users (email, name, company, role, password_hash) VALUES (?, ?, ?, ?, ?)",
+    "INSERT INTO users (email, name, company, role, password_hash, approved) VALUES (?, ?, ?, ?, ?, 1)",
   );
 
   const buyer = insertUser.run(
